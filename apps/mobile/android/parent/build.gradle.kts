@@ -24,7 +24,7 @@ android {
         }
         release {
             // The launcher label, the same on both apps (ADR 0038). The Play title is
-            // "Pocket Money Pal: Parent".
+            // "Pocket Money Pal: Parents".
             resValue("string", "app_name", "PMP")
         }
     }

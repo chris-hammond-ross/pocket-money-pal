@@ -559,7 +559,7 @@ function InviteSheet({ onClose }: { onClose: () => void }) {
       ) : (
         <>
           <p className={classes.centre}>
-            On the other phone, scan this with <b>Pocket Money Pal: Parent</b>, or the camera.
+            On the other phone, scan this with <b>Pocket Money Pal: Parents</b>, or the camera.
             {data?.secureUrl ? ' It works from anywhere.' : ' Use the home Wi-Fi.'}
           </p>
           <div className={classes.qrBox} style={{ opacity: expired ? 0.2 : 1 }}>

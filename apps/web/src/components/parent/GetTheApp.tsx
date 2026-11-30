@@ -1,6 +1,6 @@
 /**
  * "Get the app" (ADR 0033 "The PWA", ADR 0038): an Android phone that scanned a kiosk QR in
- * its browser is sent to Pocket Money Pal: Parent on Google Play. One button, no install
+ * its browser is sent to Pocket Money Pal: Parents on Google Play. One button, no install
  * steps. The Play link carries the scanned link as an install referrer, so the app opens
  * already pairing (or setting up). With `PMP_PWA=1` on a secure origin there's also a small
  * "Install without the app store" link, which carries on in this tab as before: pairing, then
@@ -94,7 +94,7 @@ function GetTheApp({
       <img className={classes.finishIcon} src="/parent/icon-192.png" alt="" />
       <h1 id="get-app-title">Get the app</h1>
       <p>
-        <b>Pocket Money Pal: Parent</b> is free on Google Play.{' '}
+        <b>Pocket Money Pal: Parents</b> is free on Google Play.{' '}
         {setup ? 'It opens straight into setting up.' : 'It opens already pairing this phone.'}
       </p>
       <div className={classes.finishGrow} />

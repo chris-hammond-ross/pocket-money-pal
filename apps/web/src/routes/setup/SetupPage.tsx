@@ -99,7 +99,7 @@ function ScanTheCode() {
         <h2>SCAN THE CODE</h2>
         <p>
           To set up Pocket Money Pal on this phone, scan the code on the kids’ screen with{' '}
-          <b>Pocket Money Pal: Parent</b> or the camera. That link lets this phone in.
+          <b>Pocket Money Pal: Parents</b> or the camera. That link lets this phone in.
         </p>
         <p>You can also do the setup on the family device itself.</p>
       </div>

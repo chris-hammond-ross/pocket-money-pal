@@ -1,14 +1,14 @@
-# Pocket Money Pal: Kids Board (`com.pocketmoneypal.kiosk`)
+# Pocket Money Pal: Kids (`com.pocketmoneypal.kiosk`)
 
 ## Store listing
 
-**App name (30):** Pocket Money Pal: Kids Board
+**App name (30):** Pocket Money Pal: Kids
 
 **Short description (80):** Chores become quests: a shared screen for the kids' points, jars and payday.
 
 **Full description:**
 
-> Pocket Money Pal turns chores into a game the whole family can see. Put Kids Board on a tablet the kids walk past every day, and it becomes their quest board.
+> Pocket Money Pal turns chores into a game the whole family can see. Put Pocket Money Pal: Kids on a tablet the kids walk past every day, and it becomes their quest board.
 >
 > **For the kids**
 > • Today's quests, with points for every chore done
@@ -17,18 +17,18 @@
 > • No accounts or passwords: they just tap their name
 >
 > **For the grown-ups**
-> Approve chores, pay pocket money and plan the week from your phone with the free Pocket Money Pal: Parent app. Scan the code on the tablet and you're paired.
+> Approve chores, pay pocket money and plan the week from your phone with the free Pocket Money Pal: Parents app. Scan the code on the tablet and you're paired.
 >
 > **Private by design**
 > Everything about your family stays on this tablet. No ads, no tracking, nothing sold. It works on your home Wi-Fi, and with lifetime access from pocketmoneypal.com you can approve from anywhere.
 >
-> Keep the tablet plugged in: Kids Board keeps running in the background so the grown-ups' phones can reach it.
+> Keep the tablet plugged in: the app keeps running in the background so the grown-ups' phones can reach it.
 
 **Category:** Parenting. **Tags:** chores, pocket money, family.
 
 **Release notes (first closed test):**
 
-> First test release. Set up the kids' screen, pair the Parent app by scanning the code, and try a few quests. Tell us anything that's confusing: support@pocketmoneypal.com.
+> First test release. Set up the kids' screen, pair the Parents app by scanning the code, and try a few quests. Tell us anything that's confusing: support@pocketmoneypal.com.
 
 ## App content
 
@@ -46,7 +46,7 @@
 
 ## Permissions declarations
 
-- **Foreground service, `specialUse`:** "Pocket Money Pal: Kids Board runs a small home server in a foreground service so the family's paired phones can reach it while the screen is off: approving chores, paying pocket money and syncing the kids' screen. All data stays on the device. Its notification says it's running." Play may ask for a short video: open the app, set up, lock the screen, approve a chore on a paired phone, unlock: the kids' screen has updated.
+- **Foreground service, `specialUse`:** "Pocket Money Pal: Kids runs a small home server in a foreground service so the family's paired phones can reach it while the screen is off: approving chores, paying pocket money and syncing the kids' screen. All data stays on the device. Its notification says it's running." Play may ask for a short video: open the app, set up, lock the screen, approve a chore on a paired phone, unlock: the kids' screen has updated.
 - **`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`:** "The app is a home server for the family's phones. Without the exemption, Android stops it while the tablet sleeps, and parents' approvals fail until someone opens the tablet. The app asks once, after setup; refusing leaves the app working while the screen is on."
 - **`RECEIVE_BOOT_COMPLETED`:** restarts the home server after the tablet restarts.
 

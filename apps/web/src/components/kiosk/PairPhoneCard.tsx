@@ -33,7 +33,7 @@ export function PairPhoneCard() {
       <div>
         <b>📱 Pair a parent phone</b>
         <p>
-          Grown-ups: scan with <b>Pocket Money Pal: Parent</b>, or your phone’s camera, to check
+          Grown-ups: scan with <b>Pocket Money Pal: Parents</b>, or your phone’s camera, to check
           chores from your phone.
         </p>
         <p className={classes.pairCode}>{formatPairingCode(invite.data.code)}</p>

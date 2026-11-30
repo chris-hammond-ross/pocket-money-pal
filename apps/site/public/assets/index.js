@@ -747,11 +747,11 @@
   if (!document.getElementById('setup')) return;
   const SCREENS = [
     { id: 'win', short: 'Windows', shape: 'mon', badge: 'windows', step: 'Get Pocket Money Pal on the Windows computer' },
-    { id: 'droid', short: 'Android tablet', shape: 'tab', badge: 'kiosk', step: 'Get Kids Board on the Android tablet' },
+    { id: 'droid', short: 'Android tablet', shape: 'tab', badge: 'kiosk', step: 'Get the Kids app on the Android tablet' },
   ];
   const PHONES = [
     SITE.ANDROID_LIVE
-      ? { id: 'android', short: 'Android', badge: 'parent', step: 'Get the Parent app and scan the code' }
+      ? { id: 'android', short: 'Android', badge: 'parent', step: 'Get the Parents app and scan the code' }
       : { id: 'android', short: 'Android', badge: null, step: 'Scan the code with your phone’s camera' },
     // No App Store app yet: the camera opens the code, as on any phone before the Android apps are live.
     { id: 'iphone', short: 'iPhone', badge: null, step: 'Scan the code with your phone’s camera' },

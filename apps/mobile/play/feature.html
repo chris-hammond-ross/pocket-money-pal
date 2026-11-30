@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!-- The Play feature graphics (1024 × 500). Open feature.html#kids or #parents and take a 1024 × 500 screenshot (see README.md). -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Press+Start+2P&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1024px;
+        height: 500px;
+        overflow: hidden;
+      }
+      body {
+        background: radial-gradient(
+          ellipse 75% 95% at 30% 0%,
+          #2b2d6e 0%,
+          #16173a 55%,
+          #0f1024 80%
+        );
+        display: flex;
+        align-items: center;
+        font-family: Fredoka, sans-serif;
+      }
+      .tile {
+        margin-left: 72px;
+        width: 248px;
+        height: 248px;
+        border-radius: 44px;
+        background: #161525;
+        border: 3px solid #34366e;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .tile img {
+        width: 68%;
+      }
+      .t {
+        margin-left: 51px;
+        max-width: 440px;
+      }
+      .k {
+        font-family: 'Press Start 2P';
+        font-size: 17px;
+        letter-spacing: 2px;
+        color: #37e28c;
+        margin: 0 0 22px;
+      }
+      h1 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 62px;
+        line-height: 1.08;
+        color: #eef0ff;
+      }
+      h1 em {
+        font-style: normal;
+        color: #ffd43b;
+        display: block;
+      }
+      p {
+        margin: 20px 0 0;
+        font-weight: 500;
+        font-size: 27px;
+        line-height: 1.4;
+        color: #c9ccf5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile"><img src="../../site/public/assets/img/pig.svg" /></div>
+    <div class="t">
+      <div class="k" id="k"></div>
+      <h1 id="h"></h1>
+      <p id="p"></p>
+    </div>
+    <script>
+      const v = {
+        kids: [
+          'KIDS',
+          'Chores become',
+          'quests.',
+          'The kids’ screen: today’s quests, savings jars and celebrations.',
+        ],
+        parents: [
+          'PARENTS',
+          'Approve from',
+          'anywhere.',
+          'Check chores, pay pocket money and plan the week from your phone.',
+        ],
+      }[location.hash.slice(1)];
+      k.textContent = v[0];
+      h.innerHTML = v[1] + '<em>' + v[2] + '</em>';
+      p.textContent = v[3];
+    </script>
+  </body>
+</html>

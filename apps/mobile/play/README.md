@@ -2,10 +2,10 @@
 
 What to paste into the Play Console for the two Android apps (session 12.5, ADR 0033, ADR 0038):
 
-| App                          | Package                     | Listing                |
-| ---------------------------- | --------------------------- | ---------------------- |
-| Pocket Money Pal: Kids Board | `com.pocketmoneypal.kiosk`  | [kiosk.md](kiosk.md)   |
-| Pocket Money Pal: Parent     | `com.pocketmoneypal.parent` | [parent.md](parent.md) |
+| App                       | Package                     | Listing                |
+| ------------------------- | --------------------------- | ---------------------- |
+| Pocket Money Pal: Kids    | `com.pocketmoneypal.kiosk`  | [kiosk.md](kiosk.md)   |
+| Pocket Money Pal: Parents | `com.pocketmoneypal.parent` | [parent.md](parent.md) |
 
 Both launchers say **PMP**, with the same icon (the pig on `#161525`). Debug builds keep their own labels.
 
@@ -14,13 +14,13 @@ Both launchers say **PMP**, with the same icon (the pig on `#161525`). Debug bui
 | File                 | Use                                                                                          |
 | -------------------- | -------------------------------------------------------------------------------------------- |
 | `icon-512.png`       | App icon, both apps (Play masks it itself)                                                   |
-| `feature-kiosk.png`  | Feature graphic, Kids Board (1024 × 500)                                                     |
-| `feature-parent.png` | Feature graphic, Parent (1024 × 500)                                                         |
+| `feature-kiosk.png`  | Feature graphic, Kids (1024 × 500)                                                           |
+| `feature-parent.png` | Feature graphic, Parents (1024 × 500)                                                        |
 | `phone-*.png`        | Parent's phone screenshots: `screenshots/phone-*.png` padded to 844 × 1688, Play's 2:1 limit |
 
-Kids Board's screenshots are the guides' own: `screenshots/kiosk*.png` (1920 × 1080) work for phone, 7-inch and 10-inch tablet slots.
+The Kids app's screenshots are the guides' own: `screenshots/kiosk*.png` (1920 × 1080) work for phone, 7-inch and 10-inch tablet slots.
 
-Rendered once from `apps/site/public/pig.svg` and the screenshots in a headless Chrome. If the screens change, re-take the screenshots first.
+Rendered from `feature.html` (the feature graphics: open `feature.html#kids` or `#parents` in a 1024 × 500 headless Chrome and screenshot it), `apps/site/public/assets/img/pig.svg` and the screenshots. If the screens change, re-take the screenshots first.
 
 ## Shared facts
 

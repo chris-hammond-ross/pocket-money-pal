@@ -41,7 +41,7 @@ export function KioskTitleScreen() {
           )}
         </div>
         <p className={classes.steps}>
-          Scan with <b>Pocket Money Pal: Parent</b>, or your phone’s camera.
+          Scan with <b>Pocket Money Pal: Parents</b>, or your phone’s camera.
           {info.data?.secureUrl ? '' : ' Use the home Wi-Fi.'}
           <br />
           It takes about 3 minutes.

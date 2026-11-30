@@ -26,13 +26,13 @@ window.FAQ = [
       },
       {
         q: 'What do I need?',
-        a: 'A Windows computer or an Android tablet for the kids’ screen (a family computer with a second monitor works brilliantly), and the grown-ups’ phones. On an Android phone, get the Pocket Money Pal: Parent app. On an iPhone, scan the kids’ screen’s code with the camera. iPad, Mac and Linux are on their way.',
+        a: 'A Windows computer or an Android tablet for the kids’ screen (a family computer with a second monitor works brilliantly), and the grown-ups’ phones. On an Android phone, get the Pocket Money Pal: Parents app. On an iPhone, scan the kids’ screen’s code with the camera. iPad, Mac and Linux are on their way.',
         tags: 'windows computer pc mac linux ipad iphone android phone monitor screen tablet app',
         android: true,
       },
       {
         q: 'Which apps do I get?',
-        a: 'Two, both included: Kids Board for the kids’ screen (on Google Play for Android tablets, and called Pocket Money Pal in the Microsoft Store for Windows), and Pocket Money Pal: Parent for the grown-ups’ Android phones, on Google Play. iPhones use the camera for now.',
+        a: 'Two, both included: Pocket Money Pal: Kids for the kids’ screen (on Google Play for Android tablets, and called Pocket Money Pal in the Microsoft Store for Windows), and Pocket Money Pal: Parents for the grown-ups’ Android phones, on Google Play. iPhones use the camera for now.',
         tags: 'apps kids board parent google play microsoft store android download install',
         android: true,
       },
@@ -108,7 +108,7 @@ window.FAQ = [
       },
       {
         q: 'Do notifications go through you?',
-        a: 'On an Android phone, the Parent app’s notifications pass through our notification service on their way to your phone. They’re sealed on your family’s computer and only your phone can open them: we can’t read them, and we don’t keep them.',
+        a: 'On an Android phone, the Parents app’s notifications pass through our notification service on their way to your phone. They’re sealed on your family’s computer and only your phone can open them: we can’t read them, and we don’t keep them.',
         tags: 'notifications alerts push privacy android app',
         android: true,
       },

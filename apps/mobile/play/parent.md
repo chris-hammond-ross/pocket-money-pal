@@ -1,14 +1,14 @@
-# Pocket Money Pal: Parent (`com.pocketmoneypal.parent`)
+# Pocket Money Pal: Parents (`com.pocketmoneypal.parent`)
 
 ## Store listing
 
-**App name (30):** Pocket Money Pal: Parent
+**App name (30):** Pocket Money Pal: Parents
 
 **Short description (80):** Approve chores and pay pocket money from your phone, at home or away.
 
 **Full description:**
 
-> The grown-ups' side of Pocket Money Pal. Kids claim chores on the family's Kids Board screen; you check them off from your phone.
+> The grown-ups' side of Pocket Money Pal. Kids claim chores on the kids' screen at home; you check them off from your phone.
 >
 > • Approve claimed chores in a tap, or send them back with a note
 > • Pay pocket money on payday, and watch the savings jars fill
@@ -16,7 +16,7 @@
 > • A notification when a child claims a chore or payday is ready
 > • Every grown-up in the house can pair their own phone
 >
-> **Getting started:** you need Pocket Money Pal running on the kids' screen: Kids Board on an Android tablet, or Pocket Money Pal on a Windows computer. Scan the code it shows, and this phone is paired. No account, no password.
+> **Getting started:** you need Pocket Money Pal running on the kids' screen: Pocket Money Pal: Kids on an Android tablet, or Pocket Money Pal on a Windows computer. Scan the code it shows, and this phone is paired. No account, no password.
 >
 > **Private by design:** your family's information stays on your family's computer or tablet. This app talks only to it. No ads, no tracking.
 >
@@ -30,15 +30,15 @@
 
 ## App content
 
-| Section                    | Answer                                                                                                                                                                                                                                                                                                                   |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Privacy policy             | https://pocketmoneypal.com/legal#privacy-policy                                                                                                                                                                                                                                                                          |
-| Ads                        | No                                                                                                                                                                                                                                                                                                                       |
-| App access                 | **Some functionality is restricted.** Instructions: "The app pairs with the family's own screen. Install Pocket Money Pal: Kids Board (com.pocketmoneypal.kiosk) on a second Android device, open it and tap Start. It shows a code: tap Scan the code in this app and scan it. Both devices must be on the same Wi-Fi." |
-| Content rating             | Productivity-type questionnaire: no violence, no chat between users, no location sharing, no purchases, no gambling.                                                                                                                                                                                                     |
-| Target audience            | **18 and over only** (grown-ups approve chores and pay pocket money). Not designed for children.                                                                                                                                                                                                                         |
-| News / Government / Health | No                                                                                                                                                                                                                                                                                                                       |
-| Financial features         | None                                                                                                                                                                                                                                                                                                                     |
+| Section                    | Answer                                                                                                                                                                                                                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Privacy policy             | https://pocketmoneypal.com/legal#privacy-policy                                                                                                                                                                                                                                                                    |
+| Ads                        | No                                                                                                                                                                                                                                                                                                                 |
+| App access                 | **Some functionality is restricted.** Instructions: "The app pairs with the family's own screen. Install Pocket Money Pal: Kids (com.pocketmoneypal.kiosk) on a second Android device, open it and tap Start. It shows a code: tap Scan the code in this app and scan it. Both devices must be on the same Wi-Fi." |
+| Content rating             | Productivity-type questionnaire: no violence, no chat between users, no location sharing, no purchases, no gambling.                                                                                                                                                                                               |
+| Target audience            | **18 and over only** (grown-ups approve chores and pay pocket money). Not designed for children.                                                                                                                                                                                                                   |
+| News / Government / Health | No                                                                                                                                                                                                                                                                                                                 |
+| Financial features         | None                                                                                                                                                                                                                                                                                                               |
 
 **Cleartext traffic** (Play may ask: the network security config allows it): "The app connects to the family's own home device on their local network, at addresses like http://192.168.1.20:4789. Those home addresses can't have HTTPS certificates, and Android's network security config can't list private IP ranges, so cleartext is allowed. Remote connections go through our HTTPS relay."
 
@@ -62,6 +62,6 @@
 
 - **Firebase.** Cloud Messaging depends on Firebase Installations, which generates a per-installation ID. Firebase encrypts both in transit. Google acts as our service provider here, which Play doesn't count as "sharing" ([Firebase's Play disclosure page](https://firebase.google.com/docs/android/play-data-disclosure)).
 - **Notification contents.** The family's computer encrypts each notification for the phone (RFC 8291). Our push gateway and FCM only pass the sealed message on, so its contents aren't collected by us (ADR 0036). If Play's form asks, this is end-to-end encrypted.
-- **Remote-access rows.** The same as Kids Board's: the relay unwraps TLS in passing and stores nothing (ADR 0021).
+- **Remote-access rows.** The same as the Kids app's: the relay unwraps TLS in passing and stores nothing (ADR 0021).
 - **No analytics, no crash reporting:** the app has `firebase-messaging` only, not `firebase-analytics` or Crashlytics.
 - **Install referrer:** the Play install referrer stays on the phone. It's used once to open the scanned link and never sent anywhere.

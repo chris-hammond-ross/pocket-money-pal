@@ -8,8 +8,8 @@ Once it's running, the [user guide](user-guide.md) explains how to use it day to
 
 - **A Windows 10 (version 1903 or newer) or Windows 11 PC** that's on whenever the kids are about. It runs the app and keeps the family's data; nothing is stored in the cloud.
 - **A screen for the kids.** A second monitor works best, but the PC's only monitor works too. A touch screen is nice; a mouse is fine. The board is laid out for 1920×1080 or bigger.
-- **Or an Android tablet** instead of the PC: **Pocket Money Pal: Kids Board** from Google Play runs everything on the tablet. See [On an Android tablet](#on-an-android-tablet).
-- **The grown-ups' phones.** They pair on the same Wi-Fi as the PC. With [remote access](#5-remote-access-and-the-phone-app) they work from anywhere after that. On Android, the app is **Pocket Money Pal: Parent** from Google Play; it's what we use and test on. iPhones use the browser for now and haven't been tried yet.
+- **Or an Android tablet** instead of the PC: **Pocket Money Pal: Kids** from Google Play runs everything on the tablet. See [On an Android tablet](#on-an-android-tablet).
+- **The grown-ups' phones.** They pair on the same Wi-Fi as the PC. With [remote access](#5-remote-access-and-the-phone-app) they work from anywhere after that. On Android, the app is **Pocket Money Pal: Parents** from Google Play; it's what we use and test on. iPhones use the browser for now and haven't been tried yet.
 
 ## 1. Download and install
 
@@ -28,7 +28,7 @@ From now on the app starts when Windows starts. To change that, right-click the 
 
 ### On an Android tablet
 
-1. On the tablet, install **Pocket Money Pal: Kids Board** from Google Play (while it's in testing, through the testers' link). Its icon says **PMP**.
+1. On the tablet, install **Pocket Money Pal: Kids** from Google Play (while it's in testing, through the testers' link). Its icon says **PMP**.
 2. Open it. It starts the server, asks once to show a notification and once to keep running in the background: allow both, or phones can't reach it while the screen is off.
 3. Keep the tablet plugged in, somewhere the kids can reach it.
 
@@ -72,7 +72,7 @@ Every grown-up action happens on a paired phone: approving chores, editing quest
 - **The first phone**, if you did setup on the PC: the kids' screen shows a **Pair a parent phone** card with a QR code. Scan it, tap your name, and you're in. The card goes away once a phone is paired.
 - **Every other phone:** on a phone that's already paired, go to **Players**, tap **Pair another phone**, and scan the code it shows with the new phone (or type the code in). A code works once, for 10 minutes.
 
-**On an Android phone,** scan with the camera: the page that opens says **Get the app**. Tap **Get it on Google Play**, install **Pocket Money Pal: Parent**, and open it: it opens already pairing (or setting up), with nothing to scan again. If the app is installed already, the camera's link opens it straight away. Or open the app and tap **📷 Scan the code**. The app works on the home address and on remote access alike, and gets notifications either way.
+**On an Android phone,** scan with the camera: the page that opens says **Get the app**. Tap **Get it on Google Play**, install **Pocket Money Pal: Parents**, and open it: it opens already pairing (or setting up), with nothing to scan again. If the app is installed already, the camera's link opens it straight away. Or open the app and tap **📷 Scan the code**. The app works on the home address and on remote access alike, and gets notifications either way.
 
 **On an iPhone,** scan with the camera and open the link in Safari.
 
@@ -110,7 +110,7 @@ The PC keeps the connection open by itself from now on, including after restarts
 
 ### Move each phone to the app
 
-**Android phones with the Parent app** need nothing: the app moves to the secure address by itself.
+**Android phones with the Parents app** need nothing: the app moves to the secure address by itself.
 
 Each phone paired in a browser on the Wi-Fi address moves across once. On the phone:
 
@@ -202,9 +202,9 @@ Remote access is the easy way to get the phone app. Everything else in Pocket Mo
 
 ### Home network only
 
-Nothing to set up: pair phones as in [Connect parents' phones](#4-connect-parents-phones). Android phones get the Parent app from Google Play, which works on the home address with notifications. In a browser (iPhones), without a secure (HTTPS) address, phones won't install the app, give notifications or plan while the PC is off, and they only work on the home Wi-Fi.
+Nothing to set up: pair phones as in [Connect parents' phones](#4-connect-parents-phones). Android phones get the Parents app from Google Play, which works on the home address with notifications. In a browser (iPhones), without a secure (HTTPS) address, phones won't install the app, give notifications or plan while the PC is off, and they only work on the home Wi-Fi.
 
-Android phones are always offered the Parent app first, on any address. If you'd rather install the browser version from your own HTTPS address (Tailscale, your own domain), start the server with `PMP_PWA=1`: the Get the app page then also shows **Install without the app store**.
+Android phones are always offered the Parents app first, on any address. If you'd rather install the browser version from your own HTTPS address (Tailscale, your own domain), start the server with `PMP_PWA=1`: the Get the app page then also shows **Install without the app store**.
 
 ### Tailscale
 
