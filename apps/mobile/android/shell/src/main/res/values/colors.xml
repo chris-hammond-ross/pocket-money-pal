@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The app icon's dark background (as the Store tiles), and the kiosk page's own. -->
+    <!-- The app icon's dark background (as the Store tiles). -->
     <color name="icon_background">#161525</color>
-    <color name="kiosk_background">#FFFFFF</color>
+    <!-- The kiosk page's own navy (arcade.bg), behind the status bar and navigation (ADR 0038). -->
+    <color name="kiosk_background">#0F1024</color>
+    <color name="kiosk_text">#FFFFFF</color>
 </resources>

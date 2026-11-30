@@ -28,6 +28,7 @@ const app = await buildApp({
   migrationsDir: config.migrationsDir,
   onScheduleChanged: () => rescheduleNow(),
   platform: config.platform,
+  pwa: config.pwa,
   logger: { level: process.env.PMP_LOG_LEVEL ?? 'info' },
 });
 

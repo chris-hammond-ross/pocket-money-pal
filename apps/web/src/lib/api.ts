@@ -103,7 +103,11 @@ async function request(path: string, init?: RequestInit): Promise<unknown> {
     (read && 'timeout' in AbortSignal ? AbortSignal.timeout(READ_TIMEOUT_MS) : null);
   const offline = () => {
     noteUnreachable();
-    return new ApiError(0, 'offline', `${init?.method ?? 'GET'} ${path}: can't reach the PC`);
+    return new ApiError(
+      0,
+      'offline',
+      `${init?.method ?? 'GET'} ${path}: can't reach the family device`,
+    );
   };
   let res: Response;
   try {

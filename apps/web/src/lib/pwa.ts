@@ -252,7 +252,40 @@ export function finishSetupState(): FinishSetupState {
     installed: isInstalled(),
     device: installDeviceOf(navigator.userAgent, navigator.maxTouchPoints),
     inApp: isNativeShell(),
+    chosenWeb: choseWeb(),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Get the app (session 12.5, ADR 0038): "Install without the app store", chosen in this tab
+
+const CHOSE_WEB_KEY = 'pmp.parent.choseWeb';
+/** On a link, carries the choice to the tab it opens (the move to Chrome, `OpenElsewhere`). */
+export const CHOSE_WEB_PARAM = 'web';
+let choseWebHere = false;
+
+/** The parent took "Install without the app store": this tab carries on in the browser. */
+export function markChoseWeb(): void {
+  choseWebHere = true;
+  try {
+    sessionStorage.setItem(CHOSE_WEB_KEY, '1');
+  } catch {
+    // No storage: `choseWebHere` holds it for this page.
+  }
+}
+
+export function choseWeb(): boolean {
+  if (choseWebHere) return true;
+  try {
+    return sessionStorage.getItem(CHOSE_WEB_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/** A link that arrived with `web=1` (a move from a browser that couldn't install). */
+export function captureChoseWeb(): void {
+  if (new URL(location.href).searchParams.get(CHOSE_WEB_PARAM) === '1') markChoseWeb();
 }
 
 /**

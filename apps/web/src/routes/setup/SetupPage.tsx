@@ -25,6 +25,7 @@ import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { ArcadeButton } from '../../components/arcade';
 import { RestoreBackup } from '../../components/parent/BackupRestore';
+import { GetTheAppGate } from '../../components/parent/GetTheApp';
 import { PlayerEditor } from '../../components/PlayerEditor';
 import { QuestEditor } from '../../components/QuestEditor';
 import { ApiError, api } from '../../lib/api';
@@ -40,6 +41,9 @@ import { EMPTY_DRAFT, useSetupDraft } from './use-setup-draft';
 const MAX_PARENTS = 6;
 
 export function SetupPage() {
+  // The link the phone opened, before the token is taken out of the address bar: an Android
+  // browser that arrived from the kiosk's QR is offered the parents' app first (ADR 0038).
+  const [scanned] = useState(() => window.location.href);
   useState(captureSetupToken);
   const navigate = useNavigate();
   const [finishing, setFinishing] = useState(false);
@@ -63,7 +67,7 @@ export function SetupPage() {
   }
   if (!status.data || !draft.isSuccess || !library.data) return null;
 
-  return (
+  const flow = (
     <SetupFlow
       initial={draft.data ?? EMPTY_DRAFT}
       library={library.data}
@@ -79,6 +83,12 @@ export function SetupPage() {
       }
     />
   );
+  if (!new URL(scanned).searchParams.has('token')) return flow;
+  return (
+    <GetTheAppGate scanned={scanned} setup>
+      {flow}
+    </GetTheAppGate>
+  );
 }
 
 function ScanTheCode() {
@@ -88,10 +98,10 @@ function ScanTheCode() {
         <div className={classes.logo}>🐷</div>
         <h2>SCAN THE CODE</h2>
         <p>
-          To set up Pocket Money Pal on this phone, scan the QR code on the family PC’s screen. That
-          link lets this phone in.
+          To set up Pocket Money Pal on this phone, scan the code on the kids’ screen with{' '}
+          <b>Pocket Money Pal: Parent</b> or the camera. That link lets this phone in.
         </p>
-        <p>You can also do the setup on the PC itself.</p>
+        <p>You can also do the setup on the family device itself.</p>
       </div>
     </div>
   );
@@ -385,7 +395,7 @@ function SetupFlow({
       </div>
       <div className={classes.foot}>
         {saveError && (
-          <p className={classes.error}>Can’t reach the family PC. Your changes will retry.</p>
+          <p className={classes.error}>Can’t reach the family device. Your changes will retry.</p>
         )}
         {footer}
       </div>
@@ -464,10 +474,10 @@ function SetupFlow({
 function finishError(err: unknown): string {
   if (err instanceof ApiError) {
     if (err.code === 'setup-token') {
-      return 'This setup link has expired. Scan the code on the family PC again.';
+      return 'This setup link has expired. Scan the code on the family device again.';
     }
     if (err.status === 409) return 'Setup was already finished on another device.';
     if (err.status === 400) return 'Something doesn’t look right. Check the grown-ups and quests.';
   }
-  return 'Couldn’t reach the family PC. Check the Wi-Fi and try again.';
+  return 'Couldn’t reach the family device. Check the Wi-Fi and try again.';
 }

@@ -47,7 +47,7 @@ final class Notifications {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification notification = new Notification.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setColor(context.getColor(R.color.parent_icon_background))
+                .setColor(context.getColor(R.color.notification_accent))
                 .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(new Notification.BigTextStyle().bigText(body))

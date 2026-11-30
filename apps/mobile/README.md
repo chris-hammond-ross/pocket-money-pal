@@ -15,9 +15,9 @@ The page talks to the app around it through a small bridge. Its contract (messag
 
 - **The server** runs in `ServerService`, a `specialUse` foreground service in its own process (`:server`). That's Node 24 for Android ([fogtape/nodejs-mobile](https://github.com/fogtape/nodejs-mobile), pinned in `node-mobile.json`) running `server.mjs`. It holds a partial wake lock and a Wi-Fi lock, and starts again after a reboot or an update (`BootReceiver`).
 - **SQLite** is Node's built-in `node:sqlite`. The server is bundled with `better-sqlite3` swapped for `apps/server/src/db/node-sqlite-compat.ts` (`build.mjs --node-sqlite`), so there's no native module to build for Android. CI runs the whole server suite on that shim.
-- **The kids' screen** is `MainActivity`: a WebView on `http://localhost:4789/kiosk`, full screen and landscape. It's an ordinary app on a family tablet, not a locked kiosk: Back leaves it and the screen sleeps as usual, while the server carries on. On first run it asks once each for notifications and the battery-optimisation exemption.
+- **The kids' screen** is `MainActivity`: a WebView on `http://localhost:4789/kiosk`, landscape, with the status bar and navigation showing over the page's navy (`ShellInsets` pads the page, ADR 0038). It's an ordinary app on a family tablet, not a locked kiosk: Back leaves it and the screen sleeps as usual, while the server carries on. On first run it asks once each for notifications and the battery-optimisation exemption.
 - **The notification** opens the kids' screen. It has no actions.
-- **Unpair all phones** (ADR 0030) is Android's "Additional settings in the app" (Settings → Apps → Kids Board), not in the notification where kids can reach it. It asks for the device's screen lock first (ADR 0032).
+- **Unpair all phones** (ADR 0030) is Android's "Additional settings in the app" (Settings → Apps → PMP), not in the notification where kids can reach it. It asks for the device's screen lock first (ADR 0032).
 - **The data** is in app-private storage (`no_backup/data/pmp.db`), left out of Android's backups. Families move between a PC and a tablet with the app's own backup and restore (ADR 0020).
 
 Decisions: ADR 0029 (the spike) and ADR 0032 (this app).
@@ -26,13 +26,20 @@ Decisions: ADR 0029 (the spike) and ADR 0032 (this app).
 
 - **What it is:** `MainActivity`, a WebView on the family server's `/parent`, as an ordinary portrait phone app: the status bar and Android's navigation stay, and the page is padded so nothing sits under them. Every screen and rule is the server's (ADR 0033).
 - **First run** (and after the phone is unpaired): "Scan the code on the family screen" with Google's code scanner (Play services shows the camera, so the app has no camera permission), or "Type the address instead". The scanned `/parent/pair?code=…` (or `/setup?token=…`) link opens in the WebView, and pairing is the normal web flow.
+- **Links from outside** (`Links`, ADR 0038), each opened as if scanned:
+  - **Play's install referrer** (`pmp_url=<the scanned link>`, from Get the app), read once on the very first run; without one within 3 s, the scanner shows;
+  - **App Links** on `https://*.pocketmoneypal.app/parent/pair` and `/setup` (verified against the relay's `assetlinks.json` on the apex);
+  - `pocketmoneypal-parent://pair?url=…`, Get the app's `intent:` link when the app is installed.
+
+  Check them with `adb shell pm get-app-links com.pocketmoneypal.parent` (`verified` once the relay serves the file), or `adb shell am start -a android.intent.action.VIEW -d "pocketmoneypal-parent://pair?url=<encoded link>"`.
+
 - **Addresses** (`Addresses`): the paired page reports the family's addresses through the bridge's `session` message. The app opens the secure one (the relay) when `/api/health` answers there, the home address when it doesn't, and copies the `pmp_device` cookie between them, so it's one paired device on every address. Turning on remote access switches the app over by itself.
 - **Can't reach the PC:** HTTPS has the page's service worker (ADR 0017). On plain HTTP the page is retried from the WebView's own cache, so the web app's own "Can't reach the family PC" shows and keeps trying; with nothing cached, the app's native screen with Try again.
 - **Unpaired** (from another phone, or Unpair all): the page reports `session { paired: false }`; the app asks the server with its token, and on a 401 forgets the addresses and cookies and shows the first-run screen.
 - **The bridge** (`NativeBridge` in `shell`) answers `info`, `scanQr`, `openExternal`, `session` and `push.*`, for the family's own addresses only.
 - **Notifications** (ADR 0037): the app acts as a Web Push browser. `Push` gets an FCM token and hands the page a subscription whose endpoint is the push gateway (`https://push.pocketmoneypal.app/v1/fcm/<token>`), with its own P-256 keys and auth secret (`PushKeys`, stored wrapped by a Keystore key). The page stores it on the server like a browser's. `PushService` decrypts what FCM delivers (`WebPushCrypto`, RFC 8291) and `Notifications` shows it on one channel, "Claims and family alerts"; a tap opens the message's page, in place when the app is open (the `pmp:open` event). FCM stays off until a parent turns notifications on. Only this app has Google services; the kiosk app has none.
 - **Firebase config:** `android/parent/google-services.json` (project `pocket-money-pal`, both packages), committed. It isn't a secret: its API key is restricted to the two packages and the signing certificates. The build fails without it.
-- **Launcher label** **PMP Parent**; the icon is the kiosk's pig on gold. Cleartext is allowed everywhere (LAN addresses can't be listed). `targetSdk` 36 needs no local-network permission; 37 will (ADR 0035).
+- **Launcher label** **PMP**, as the kiosk app, with the same icon (the kiosk's pig on navy, ADR 0038). Cleartext is allowed everywhere (LAN addresses can't be listed). `targetSdk` 36 needs no local-network permission; 37 will (ADR 0035).
 
 Decisions: ADR 0033, ADR 0035 and ADR 0037.
 
@@ -77,4 +84,8 @@ Back up both files together, somewhere private (a password manager's file attach
 
 ## Icons
 
-`scripts/android-icons.ps1` makes the kiosk's launcher icons from `apps/desktop/build/icon.png`. The notification and themed icons are the pig's outline, as vectors in `res/drawable/`. The parents' app needs no PNGs: its adaptive icon is the pig as a vector (`ic_launcher_foreground.xml`) on gold, which every Android it runs on (8+) supports.
+`scripts/android-icons.ps1` makes the kiosk's launcher icons from `apps/desktop/build/icon.png`. The notification and themed icons are the pig's outline, as vectors in `res/drawable/`. The parents' app uses the same foreground PNGs and background (`@color/icon_background`): one icon for both apps (ADR 0038).
+
+## Play listings
+
+`play/` has what to paste into the Play Console for both apps: titles, descriptions, Data safety answers, permission declarations, the icon and feature graphics.

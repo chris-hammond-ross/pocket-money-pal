@@ -399,7 +399,7 @@ function Backup() {
       </ArcadeButton>
       <p className={classes.note}>
         Everything in one file. Keep it somewhere safe: it can be restored here, after a factory
-        reset, or on a new PC.
+        reset, or on a new device.
       </p>
       <RestoreBackup
         setup={false}

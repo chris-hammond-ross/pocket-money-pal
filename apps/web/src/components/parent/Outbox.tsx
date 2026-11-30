@@ -53,10 +53,10 @@ export function resultText(r: OutboxResult, timezone: string): string {
       if (r.status === 401) return `This phone isn’t paired any more, so ${quest} wasn’t sent.`;
       if (r.code === 'date-passed') return `${quest} was a one-off for a day that has passed.`;
       if (r.code === 'pause-over') {
-        return `The holiday ${r.name} was over before the family PC came on.`;
+        return `The holiday ${r.name} was over before the family device came on.`;
       }
       if (r.status === 404) {
-        return `${quest} was deleted on the family PC, so your ${r.kind === 'chore.update' ? 'edit' : 'change'} wasn’t applied.`;
+        return `${quest} was deleted on the family device, so your ${r.kind === 'chore.update' ? 'edit' : 'change'} wasn’t applied.`;
       }
       return `Your change to ${r.kind === 'pause' ? 'the holiday' : quest} wasn’t applied: that doesn’t look right.`;
   }
@@ -106,7 +106,7 @@ export function useOutboxSending(
       sound.coin();
       notify({
         icon: '✓',
-        title: `${plural(fresh.length, 'change', 'changes')} sent to the family PC`,
+        title: `${plural(fresh.length, 'change', 'changes')} sent to the family device`,
         body: 'The quest board is up to date.',
       });
     }
@@ -129,7 +129,7 @@ export function OfflineBar({ onOpen }: { onOpen: () => void }) {
     // The relay said the licence ended (ADR 0025): not the PC's fault.
     text = '🌍 Remote access has ended · ask the person who set it up';
   } else if (pc === 'off') {
-    text = `🌙 Family PC is off · ${
+    text = `🌙 Family device is off · ${
       queue.length > 0
         ? `${plural(queue.length, 'change', 'changes')} waiting`
         : 'changes will wait here'
@@ -200,7 +200,7 @@ export function OutboxSheet({ timezone, onClose }: { timezone: string; onClose: 
           ))}
           <p className={parentClasses.note}>
             {pc === 'off'
-              ? 'They’ll be sent when this phone can reach the family PC: open the app once it’s on.'
+              ? 'They’ll be sent when this phone can reach the family device: open the app once it’s on.'
               : 'Sending now…'}
           </p>
         </>
@@ -248,7 +248,7 @@ export function NeedsPc({ what }: { what: string }) {
   return (
     <div className={classes.needsPc}>
       <div className={classes.needsPcIcon}>🌙</div>
-      <b>{what} needs the family PC to be on</b>
+      <b>{what} needs the family device to be on</b>
       <p>Quests and holidays can still be planned on the Day and Week tabs.</p>
     </div>
   );

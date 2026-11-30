@@ -1,6 +1,6 @@
 # Installing Pocket Money Pal
 
-This guide takes you from download to a working quest board, with the kids' screen on the family PC and the grown-ups' app on your phones. It takes about 15 minutes, plus a few more to turn on remote access and install the app on your phone.
+This guide takes you from download to a working quest board, with the kids' screen on the family device (or an Android tablet) and the grown-ups' app on your phones. It takes about 15 minutes, plus a few more to turn on remote access and install the app on your phone.
 
 Once it's running, the [user guide](user-guide.md) explains how to use it day to day.
 
@@ -8,13 +8,14 @@ Once it's running, the [user guide](user-guide.md) explains how to use it day to
 
 - **A Windows 10 (version 1903 or newer) or Windows 11 PC** that's on whenever the kids are about. It runs the app and keeps the family's data; nothing is stored in the cloud.
 - **A screen for the kids.** A second monitor works best, but the PC's only monitor works too. A touch screen is nice; a mouse is fine. The board is laid out for 1920×1080 or bigger.
-- **The grown-ups' phones.** They pair on the same Wi-Fi as the PC. With [remote access](#5-remote-access-and-the-phone-app) they work from anywhere after that. Android with Chrome is what we use and test on; iPhones haven't been tried yet.
+- **Or an Android tablet** instead of the PC: **Pocket Money Pal: Kids Board** from Google Play runs everything on the tablet. See [On an Android tablet](#on-an-android-tablet).
+- **The grown-ups' phones.** They pair on the same Wi-Fi as the PC. With [remote access](#5-remote-access-and-the-phone-app) they work from anywhere after that. On Android, the app is **Pocket Money Pal: Parent** from Google Play; it's what we use and test on. iPhones use the browser for now and haven't been tried yet.
 
 ## 1. Download and install
 
 Pocket Money Pal comes from the Microsoft Store.
 
-1. On the family PC, open [pocketmoneypal.com/download](https://pocketmoneypal.com/download) and click **Download for Windows**. That downloads a small installer from Microsoft, `Pocket Money Pal Installer.exe`. (Or open its [Store page](https://apps.microsoft.com/detail/9N722H5CK1G0), or search for Pocket Money Pal in the Microsoft Store app.)
+1. On the family device, open [pocketmoneypal.com/download](https://pocketmoneypal.com/download) and click **Download for Windows**. That downloads a small installer from Microsoft, `Pocket Money Pal Installer.exe`. (Or open its [Store page](https://apps.microsoft.com/detail/9N722H5CK1G0), or search for Pocket Money Pal in the Microsoft Store app.)
 2. Run it. It installs Pocket Money Pal from the Store, then opens it.
 
 Microsoft signs Store apps, so Windows shows no warning. It also adds the firewall rule that lets phones on your home network reach the PC, without asking.
@@ -24,6 +25,14 @@ If your PC can't use the Microsoft Store (some work and school PCs block it), in
 When it finishes, Pocket Money Pal starts. A pig icon appears in the system tray (by the clock), and the kids' screen opens full screen.
 
 From now on the app starts when Windows starts. To change that, right-click the tray icon and untick **Start when Windows starts**. Windows has the last word on this for Store apps: if it's been turned off in Task Manager or **Settings > Apps > Startup**, the checkbox opens that Settings page to turn it back on.
+
+### On an Android tablet
+
+1. On the tablet, install **Pocket Money Pal: Kids Board** from Google Play (while it's in testing, through the testers' link). Its icon says **PMP**.
+2. Open it. It starts the server, asks once to show a notification and once to keep running in the background: allow both, or phones can't reach it while the screen is off.
+3. Keep the tablet plugged in, somewhere the kids can reach it.
+
+The tablet is the family device from now on: everything below that says "the PC" means the tablet. Sections about the tray, the kiosk screen and Windows don't apply.
 
 ## 2. First-run setup
 
@@ -63,15 +72,17 @@ Every grown-up action happens on a paired phone: approving chores, editing quest
 - **The first phone**, if you did setup on the PC: the kids' screen shows a **Pair a parent phone** card with a QR code. Scan it, tap your name, and you're in. The card goes away once a phone is paired.
 - **Every other phone:** on a phone that's already paired, go to **Players**, tap **Pair another phone**, and scan the code it shows with the new phone (or type the code in). A code works once, for 10 minutes.
 
+**On an Android phone,** scan with the camera: the page that opens says **Get the app**. Tap **Get it on Google Play**, install **Pocket Money Pal: Parent**, and open it: it opens already pairing (or setting up), with nothing to scan again. If the app is installed already, the camera's link opens it straight away. Or open the app and tap **📷 Scan the code**. The app works on the home address and on remote access alike, and gets notifications either way.
+
+**On an iPhone,** scan with the camera and open the link in Safari.
+
 ![The Pair a parent phone card on the kids' screen](screenshots/kiosk-pair.png)
 
-The phone opens an address like `http://192.168.1.20:4789/parent`. Add it to your home screen from the browser menu so it's one tap away.
-
-This works as an ordinary web page, at home only. For the phone app, notifications and use away from home, set up remote access next.
+In a browser, the phone opens an address like `http://192.168.1.20:4789/parent`. Add it to your home screen from the browser menu so it's one tap away. This works as an ordinary web page, at home only. For the installed app, notifications and use away from home on an iPhone, set up remote access next.
 
 ## 5. Remote access and the phone app
 
-Remote access gives the family PC a secure address, like `https://k7qm4pxdhb.pocketmoneypal.app`. With it, each grown-up's phone gets:
+Remote access gives the family device a secure address, like `https://k7qm4pxdhb.pocketmoneypal.app`. With it, each grown-up's phone gets:
 
 - **the app installed** on the phone, with its own icon and no browser bar;
 - **notifications** when a child finishes a chore;
@@ -99,7 +110,9 @@ The PC keeps the connection open by itself from now on, including after restarts
 
 ### Move each phone to the app
 
-Each phone that was paired on the Wi-Fi address moves across once. On the phone:
+**Android phones with the Parent app** need nothing: the app moves to the secure address by itself.
+
+Each phone paired in a browser on the Wi-Fi address moves across once. On the phone:
 
 1. Open **Setup** and tap **📲 Use remote access on this phone** (or **Players → 🔒 Move to the app**). If changes made while the PC was off are still waiting, it sends them first.
 2. The new address opens. Tap your name under **Who's this phone for?**
@@ -112,7 +125,7 @@ New phones need none of this: **Players → Pair another phone** gives a code th
 ### Good to know
 
 - No notifications are sent during **quiet hours** (8pm to 7am unless you change them on the Setup tab). Several chores finished within two minutes arrive as one notification.
-- **The PC has to be on and online** for phones to reach it. When it's off, the app says "Family PC is off". You can still plan quests and they're sent later; approvals wait.
+- **The PC has to be on and online** for phones to reach it. When it's off, the app says "Family device is off". You can still plan quests and they're sent later; approvals wait.
 - **If the home internet is down**, phones can't reach the PC through remote access, even at home. A phone on the Wi-Fi can still open the PC's own address (`http://<pc-address>:4789/parent`) in a browser; it's paired separately.
 - **Turning it off:** Setup → Remote access → **Disconnect**. Phones on the secure address stop working until you connect again. The key stays yours, and connecting again gives the same address.
 - **A new PC, or after a factory reset:** restore your backup (see [Backup and restore](#backup-and-restore)), then enter the same key. It says the key is in use on another PC: tap **Move it**. The address stays the same, so phones carry on as before, notifications included.
@@ -189,7 +202,9 @@ Remote access is the easy way to get the phone app. Everything else in Pocket Mo
 
 ### Home network only
 
-Nothing to set up: pair phones as in [Connect parents' phones](#4-connect-parents-phones) and add the page to the home screen. Without a secure (HTTPS) address, phones won't install the app, give notifications or plan while the PC is off, and they only work on the home Wi-Fi.
+Nothing to set up: pair phones as in [Connect parents' phones](#4-connect-parents-phones). Android phones get the Parent app from Google Play, which works on the home address with notifications. In a browser (iPhones), without a secure (HTTPS) address, phones won't install the app, give notifications or plan while the PC is off, and they only work on the home Wi-Fi.
+
+Android phones are always offered the Parent app first, on any address. If you'd rather install the browser version from your own HTTPS address (Tailscale, your own domain), start the server with `PMP_PWA=1`: the Get the app page then also shows **Install without the app store**.
 
 ### Tailscale
 
@@ -216,7 +231,7 @@ Pairing codes still lead to the Wi-Fi address, so a new phone pairs on the home 
 
 You can put the PC behind your own HTTPS address, such as `https://pmp.example.com`, with a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) (`cloudflared`) or a reverse proxy such as Caddy or nginx. Whatever you use must:
 
-- **run on the family PC itself** and connect to `http://127.0.0.1:4789`. A proxy on another machine (a NAS, a router, a Raspberry Pi) makes every request look as if it came from inside your home, which would let anyone on the internet use the kids' screen without pairing. Don't do that;
+- **run on the family device itself** and connect to `http://127.0.0.1:4789`. A proxy on another machine (a NAS, a router, a Raspberry Pi) makes every request look as if it came from inside your home, which would let anyone on the internet use the kids' screen without pairing. Don't do that;
 - **send `X-Forwarded-For`** with the phone's address, and `X-Forwarded-Proto: https`;
 - **keep the public name** in `Host` (or send it as `X-Forwarded-Host`), or the app refuses every change with `bad-origin`;
 - **pass WebSockets** on `/ws`;
@@ -268,7 +283,7 @@ Then, to start using it:
 - **Remote access says "That key isn't right"**: check it against your purchase email, or copy and paste it from there. Still wrong? Email [support@pocketmoneypal.com](mailto:support@pocketmoneypal.com) from the address you bought with.
 - **"Can't reach Pocket Money Pal's remote access service"**: the PC isn't online, or something on it (a firewall, antivirus or work network) blocks outgoing connections to `pocketmoneypal.app`. Check the PC's internet connection and try again.
 - **"Remote access moved to another PC"**: the same key was entered on another PC, which now has remote access. To bring it back to this PC, enter the key again and tap **Move it**.
-- **The installed app says "Family PC is off"** while the PC is on: check the PC is online, and that Setup → Remote access says **🟢 Connected** (from a phone on the home Wi-Fi, if needed). Restarting the app from the tray reconnects it.
+- **The installed app says "Family device is off"** while the PC is on: check the PC is online, and that Setup → Remote access says **🟢 Connected** (from a phone on the home Wi-Fi, if needed). Restarting the app from the tray reconnects it.
 - **"Pocket Money Pal could not start"** or **"The server stopped unexpectedly"**: another copy is probably running, perhaps both the Store and `.exe` versions. Quit it from the tray and try again.
 - **The kids' screen is on the wrong monitor:** see [Choose the kiosk screen](#3-choose-the-kiosk-screen).
 - **The phone says "Open this in Chrome to install":** the phone's browser (DuckDuckGo, or an app's built-in browser such as Facebook's or Gmail's) can't install apps. Tap **Open in Chrome**, or **Copy the link** and paste it into Chrome within 10 minutes. The phone stays paired as the same grown-up. On an iPhone, paste it into Safari. To stay in that browser without installing, tap **Keep using this tab**.
@@ -314,6 +329,7 @@ Use `localport=5173` too for `npm run dev`. Use `profile=any`, not a Private-onl
 | `PMP_SECURE_URL`    | learned                           | Your own HTTPS address for "Switch to secure app", if you'd rather not let it be learned. Remote access, when on, comes first. |
 | `PMP_RELAY_URL`     | `https://pocketmoneypal.app`      | The remote access service. Point it at a staging or local relay when developing.                                               |
 | `PMP_VAPID_SUBJECT` | `mailto:pocketmoneypal@localhost` | Contact address push services see with notifications.                                                                          |
+| `PMP_PWA`           | off                               | `1` keeps the browser install on offer for Android: Get the app also shows **Install without the app store** (on HTTPS only).  |
 | `PMP_DISPLAY`       | the tray's choice                 | Kiosk app only: the monitor index (`0`, `1`, …). Overrides the tray's Kiosk screen menu.                                       |
 | `PMP_KIOSK`         | off                               | Kiosk app only: `1` locks the window in kiosk mode.                                                                            |
 | `PMP_SERVER_URL`    | bundled server                    | Kiosk app only: use an already-running server, e.g. `http://localhost:5173`.                                                   |

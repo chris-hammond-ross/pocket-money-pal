@@ -172,15 +172,21 @@ export interface FinishSetupState {
   device: InstallDevice;
   /** Inside the native parents' app (ADR 0033): it's installed already. */
   inApp: boolean;
+  /**
+   * The parent took "Install without the app store" on Get the app (session 12.5). Android
+   * has the parents' app on Play, so it sees the install screen only then.
+   */
+  chosenWeb: boolean;
 }
 
 /**
  * The full-screen "Install the app" screen shows only where installing can work, and only
  * on phones and tablets: it has no way out, and some desktop browsers can't install. Never
- * inside the native app.
+ * inside the native app, and on Android only when the parent chose it over Play (ADR 0033).
  */
 export function finishSetupShows(s: FinishSetupState): boolean {
   if (s.inApp) return false;
+  if (s.device === 'android' && !s.chosenWeb) return false;
   return s.pending && s.secure && !s.standalone && !s.installed && s.device !== 'desktop';
 }
 
@@ -200,4 +206,91 @@ export function asksPushHere(s: {
   if (s.inApp) return true;
   if (s.finishSetupShowing) return false;
   return s.standalone || !s.installed;
+}
+
+// ---------------------------------------------------------------------------
+// Get the app (ADR 0033 "The PWA", session 12.5): after scanning a kiosk QR in a browser,
+// a phone with a store app is sent to the store instead of the install screen.
+
+/** The parents' app on Google Play (ADR 0033). */
+export const PARENT_APP_PACKAGE = 'com.pocketmoneypal.parent';
+/** The custom scheme the parents' app opens from (`pocketmoneypal-parent://pair?url=…`). */
+export const PARENT_APP_SCHEME = 'pocketmoneypal-parent';
+/** The install referrer's key for the pairing URL: `pmp_url=<encoded URL>`. */
+export const REFERRER_URL_KEY = 'pmp_url';
+
+export interface GetTheAppState {
+  /** Inside one of the native apps. */
+  inApp: boolean;
+  device: InstallDevice;
+  /** HTTPS or localhost: a PWA could install here. */
+  secure: boolean;
+  /** The server runs with `PMP_PWA=1`: the install screen stays on offer. */
+  pwa: boolean;
+  /** The parent took "Install without the app store" (in this tab, or the link carried it). */
+  chosenWeb: boolean;
+}
+
+export interface GetTheApp {
+  /** Which store button the screen shows, or null for no Get the app screen at all. */
+  store: 'play' | null;
+  /** The small "Install without the app store" link (only with `PMP_PWA=1`, on a secure origin). */
+  pwaLink: boolean;
+}
+
+/**
+ * ADR 0033's table: what a phone sees after scanning a kiosk QR. Only Android has a store app
+ * so far; iPhones and iPads keep today's install screen (`finishSetupShows`) until the iOS app
+ * ships. Paid and self-hosted families see the same button.
+ */
+export function getTheAppOf(s: GetTheAppState): GetTheApp {
+  if (s.inApp || s.device !== 'android') return { store: null, pwaLink: false };
+  const pwaLink = s.pwa && s.secure;
+  if (pwaLink && s.chosenWeb) return { store: null, pwaLink: false };
+  return { store: 'play', pwaLink };
+}
+
+/**
+ * The parents' app on Play, carrying the pairing (or setup) link as an install referrer: the
+ * app reads it on first run and opens already pairing.
+ */
+export function playStoreUrl(pairingUrl: string): string {
+  const referrer = `${REFERRER_URL_KEY}=${encodeURIComponent(pairingUrl)}`;
+  return `https://play.google.com/store/apps/details?id=${PARENT_APP_PACKAGE}&referrer=${encodeURIComponent(referrer)}`;
+}
+
+/**
+ * Which browser Get the app's link is for. Chrome lists its brands only on HTTPS, so on a home
+ * address over plain `http://` (where the `intent:` link matters most: App Links cover the
+ * relay's HTTPS) a Chrome-like Android user agent with no brands counts as Chrome. A browser
+ * that only copies Chrome's user agent then gets an `intent:` link too; Chromium-based ones
+ * open it, or go to Play through its fallback.
+ */
+export function appLinkBrowserOf(h: Omit<InstallHints, 'hasPrompt'>): InstallBrowser {
+  const browser = installBrowserOf(h);
+  if (
+    browser === 'other' &&
+    h.brands === null &&
+    !h.duckDuckGo &&
+    /Android/.test(h.userAgent) &&
+    /Chrome\/\d/.test(h.userAgent)
+  ) {
+    return 'chrome';
+  }
+  return browser;
+}
+
+/**
+ * The Get the app button's link. Chrome, Samsung Internet and Edge open an `intent:` link: the
+ * app straight away when it's installed (its custom scheme carries the pairing link), else
+ * their fallback, the Play listing with the referrer. Other browsers get the Play link itself.
+ */
+export function getAppLinkOf(browser: InstallBrowser, pairingUrl: string): string {
+  const play = playStoreUrl(pairingUrl);
+  if (browser !== 'chrome' && browser !== 'samsung' && browser !== 'edge') return play;
+  return (
+    `intent://pair?url=${encodeURIComponent(pairingUrl)}` +
+    `#Intent;scheme=${PARENT_APP_SCHEME};package=${PARENT_APP_PACKAGE};` +
+    `S.browser_fallback_url=${encodeURIComponent(play)};end`
+  );
 }

@@ -23,8 +23,9 @@ android {
             resValue("string", "app_name", "Parent (debug)")
         }
         release {
-            // The launcher label (ADR 0033). The Play title is "Pocket Money Pal: Parent".
-            resValue("string", "app_name", "PMP Parent")
+            // The launcher label, the same on both apps (ADR 0038). The Play title is
+            // "Pocket Money Pal: Parent".
+            resValue("string", "app_name", "PMP")
         }
     }
 }
@@ -40,6 +41,8 @@ dependencies {
     // Google services; the kiosk app stays free of them.
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-messaging")
+    // Play's install referrer: Get the app's link, so the app opens already pairing (ADR 0038).
+    implementation("com.android.installreferrer:installreferrer:2.2")
 
     testImplementation("junit:junit:4.13.2")
 }

@@ -96,7 +96,7 @@ function InstallCard() {
           <small>
             {isRelay
               ? 'Remote access is on. Move this phone to its address to install the app, get notifications and use it away from home.'
-              : 'The family PC has a secure address. Move this phone to it to install the app and get notifications.'}
+              : 'The family device has a secure address. Move this phone to it to install the app and get notifications.'}
           </small>
           <MoveButton
             label={isRelay ? '🔒 Move to the app' : '🔒 Switch to secure app'}
@@ -559,7 +559,7 @@ function InviteSheet({ onClose }: { onClose: () => void }) {
       ) : (
         <>
           <p className={classes.centre}>
-            On the other phone, open the camera and scan this.
+            On the other phone, scan this with <b>Pocket Money Pal: Parent</b>, or the camera.
             {data?.secureUrl ? ' It works from anywhere.' : ' Use the home Wi-Fi.'}
           </p>
           <div className={classes.qrBox} style={{ opacity: expired ? 0.2 : 1 }}>

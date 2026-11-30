@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Full screen from the first frame; the kiosk page is white. -->
-    <style name="Theme.Pmp" parent="android:Theme.DeviceDefault.Light.NoActionBar.Fullscreen">
+    <!-- The kiosk app: a standard landscape app, not full screen (ADR 0038, replacing ADR 0032's
+         "full screen like a game"). The status bar and navigation stay, with the kiosk page's navy
+         behind them; MainActivity pads the page so nothing sits under them (ShellInsets). Dark, so
+         the bars' icons are light. -->
+    <style name="Theme.Pmp" parent="android:Theme.DeviceDefault.NoActionBar">
         <item name="android:windowBackground">@color/kiosk_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <!-- The Unpair all phones confirmation: only the dialog shows, over whatever is on screen. -->

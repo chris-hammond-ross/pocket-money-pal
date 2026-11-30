@@ -53,6 +53,26 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- App Links (ADR 0038): a relay QR scanned with the phone's camera opens the app
+                 straight away. Android checks the wildcard against the apex's assetlinks.json
+                 (https://pocketmoneypal.app/.well-known/assetlinks.json, served by the relay). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="*.pocketmoneypal.app" />
+                <data android:path="/parent/pair" />
+                <data android:path="/setup" />
+            </intent-filter>
+            <!-- Get the app's button when the app is installed already (any address, LAN too):
+                 pocketmoneypal-parent://pair?url=(the scanned link), getAppLinkOf in @pmp/shared. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="pocketmoneypal-parent" android:host="pair" />
+            </intent-filter>
         </activity>
     </application>
 </manifest>

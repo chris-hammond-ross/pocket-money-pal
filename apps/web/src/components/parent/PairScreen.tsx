@@ -21,10 +21,10 @@ function codeProblem(err: unknown): string {
   if (err instanceof ApiError) {
     if (err.status === 404) return 'That code doesn’t exist. Check it and try again.';
     if (err.status === 410) return 'That code has expired or was already used. Ask for a new one.';
-    if (err.status === 403) return 'This is the family PC. Pair a phone instead.';
+    if (err.status === 403) return 'This is the family device. Pair a phone instead.';
     if (err.status === 400) return 'A code has 8 letters and numbers, like K7QM-4PXD.';
   }
-  return 'Can’t reach the family PC. Check you’re on the home Wi-Fi.';
+  return 'Can’t reach the family device. Check you’re on the home Wi-Fi.';
 }
 
 /**
@@ -131,9 +131,12 @@ export function PairScreen({ onPaired }: { onPaired?: (me: DeviceMe) => void }) 
       <h1>PAIR THIS PHONE</h1>
       <p>
         Ask a grown-up whose phone is already paired to open <b>🎮 Players → Pair another phone</b>,
-        then scan the code with your camera.
+        then{' '}
+        {nativeCan(shell.data ?? null, 'scanQr')
+          ? 'scan the code with this app.'
+          : 'scan the code with your camera.'}
       </p>
-      <p>No phone paired yet? The quest board on the family PC shows a code.</p>
+      <p>No phone paired yet? The quest board on the family device shows a code.</p>
       {nativeCan(shell.data ?? null, 'scanQr') && (
         <>
           <ArcadeButton onClick={() => void scan()}>📷 Scan the code</ArcadeButton>

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { ArcadeButton } from '../components/arcade';
 import type { Banner } from '../components/parent/context';
+import { GetTheAppGate } from '../components/parent/GetTheApp';
 import { PairScreen } from '../components/parent/PairScreen';
 import { ParentShell } from '../components/parent/ParentShell';
 import { api } from '../lib/api';
@@ -24,7 +25,7 @@ export function ParentPage() {
       return {
         icon: '🎮',
         title: 'The quest board is live!',
-        body: 'The family PC is showing today’s quests.',
+        body: 'The family device is showing today’s quests.',
       };
     }
     if (state?.justPaired) return pairedBanner(state.justPaired);
@@ -86,11 +87,11 @@ function Unreachable({ onRetry }: { onRetry: () => void }) {
   return (
     <div style={{ maxWidth: 420, margin: '20vh auto 0', padding: 24, textAlign: 'center' }}>
       <div style={{ fontSize: 48 }}>🐷</div>
-      <h2>{ended ? 'Remote access has ended' : 'Can’t reach the family PC'}</h2>
+      <h2>{ended ? 'Remote access has ended' : 'Can’t reach the family device'}</h2>
       <p style={{ opacity: 0.8 }}>
         {ended
-          ? 'Ask the person who set it up. On the home Wi-Fi, the PC’s home address still works.'
-          : 'Check the PC is on, and that this phone is online (on the home Wi-Fi, for a home address). This screen keeps trying by itself.'}
+          ? 'Ask the person who set it up. On the home Wi-Fi, the family device’s home address still works.'
+          : 'Check the family device is on, and that this phone is online (on the home Wi-Fi, for a home address). This screen keeps trying by itself.'}
       </p>
       <ArcadeButton onClick={onRetry}>Try again</ArcadeButton>
     </div>
@@ -101,8 +102,12 @@ function pairedBanner(name: string): Banner {
   return { icon: '📱', title: `Paired as ${name}`, body: 'Claimed chores show up in the tray.' };
 }
 
-/** `/parent/pair?code=…`: where a pairing QR code leads. */
+/**
+ * `/parent/pair?code=…`: where a pairing QR code leads. An Android browser is offered the
+ * parents' app first (Get the app, ADR 0038).
+ */
 export function PairPage() {
+  const [scanned] = useState(() => window.location.href);
   const me = useQuery({
     queryKey: ['device-me'],
     queryFn: api.deviceMe,
@@ -115,5 +120,9 @@ export function PairPage() {
   if (me.data) {
     return <Navigate to="/parent" replace state={{ justPaired: me.data.parent.name }} />;
   }
-  return <PairScreen />;
+  return (
+    <GetTheAppGate scanned={scanned}>
+      <PairScreen />
+    </GetTheAppGate>
+  );
 }

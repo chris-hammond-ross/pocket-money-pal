@@ -273,9 +273,12 @@
   $('againP').addEventListener('click', resetParent);
 
   // ---- Misc ----
+  const showSound = () => ($('mute').textContent = SITE.muted ? '🔇 Sound off' : '🔊 Sound on');
+  showSound();
   $('mute').addEventListener('click', () => {
-    SITE.muted = !SITE.muted;
-    $('mute').textContent = SITE.muted ? '🔇 Sound off' : '🔊 Sound on';
+    SITE.setMuted(!SITE.muted);
+    showSound();
+    SITE.play('pop', 0.35); // a little sound to say it's on
   });
 
   // ---- Pixel night sky: square stars that twinkle and drift slowly left ----
@@ -735,4 +738,75 @@
   }
   // Coming back with the browser's Back button can restore the faded-out page: show it again.
   addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('pg-out'); });
+})();
+
+// ===================== 03b · How to set up (09-apps/5-how-to-set-up/c, session 12.5) =====================
+// The scene acts out the three steps on a real setup, rotating through the ones that have shipped. Until the
+// Android apps are live (SITE.ANDROID_LIVE), the kids' screen is Windows and every phone scans with its camera.
+(function () {
+  if (!document.getElementById('setup')) return;
+  const SCREENS = [
+    { id: 'win', short: 'Windows', shape: 'mon', badge: 'windows', step: 'Get Pocket Money Pal on the Windows computer' },
+    { id: 'droid', short: 'Android tablet', shape: 'tab', badge: 'kiosk', step: 'Get Kids Board on the Android tablet' },
+  ];
+  const PHONES = [
+    SITE.ANDROID_LIVE
+      ? { id: 'android', short: 'Android', badge: 'parent', step: 'Get the Parent app and scan the code' }
+      : { id: 'android', short: 'Android', badge: null, step: 'Scan the code with your phone’s camera' },
+    // No App Store app yet: the camera opens the code, as on any phone before the Android apps are live.
+    { id: 'iphone', short: 'iPhone', badge: null, step: 'Scan the code with your phone’s camera' },
+  ];
+  const COMBOS = SITE.ANDROID_LIVE
+    ? [['win', 'android'], ['droid', 'android'], ['win', 'iphone']]
+    : [['win', 'android'], ['win', 'iphone']];
+  // A pretend QR: three finder squares and a seeded scatter.
+  let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  let cells = '';
+  const finder = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z M${x + 2} ${y + 2}h3v3h-3z" fill-rule="evenodd"/>`;
+  for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+    const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+    if (!inF && rnd() > .52) cells += `M${x} ${y}h1v1h-1z`;
+  }
+  document.querySelectorAll('svg.qr').forEach((s) => (s.innerHTML = finder(0, 0) + finder(18, 0) + finder(0, 18) + `<path d="${cells}"/>`));
+
+  const scene = document.getElementById('cScene'), kids = document.getElementById('cKids');
+  const comboEl = document.getElementById('cCombos');
+  comboEl.innerHTML = COMBOS.length < 2 ? '' : COMBOS.map(([s, p], i) => `<button type="button" data-i="${i}">${SCREENS.find((x) => x.id === s).short} + ${PHONES.find((x) => x.id === p).short}</button>`).join('');
+  let ci = 0, step = 0, timer = null;
+  function draw() {
+    const [sId, pId] = COMBOS[ci];
+    const s = SCREENS.find((x) => x.id === sId), p = PHONES.find((x) => x.id === pId);
+    kids.className = 'c-kids s5-' + s.shape;
+    scene.classList.toggle('no-store', !p.badge);
+    scene.dataset.step = step;
+    comboEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === ci)));
+    document.querySelectorAll('.c-step').forEach((b) => (+b.dataset.step === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    document.getElementById('cS1').textContent = s.step;
+    document.getElementById('cS2').textContent = p.step;
+    document.getElementById('cB1').innerHTML = SITE.badge(s.badge, 'sm');
+    document.getElementById('cB2').innerHTML = p.badge ? SITE.badge(p.badge, 'sm') : '';
+  }
+  function tick() {
+    step++;
+    if (step > 2) { step = 0; ci = (ci + 1) % COMBOS.length; }
+    if (step === 2) SITE.play('coin', .25);
+    draw();
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stop = () => { clearInterval(timer); timer = null; };
+  // Play only while the section is on screen.
+  if (!still) new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !timer && !scene.dataset.held) timer = setInterval(tick, 2600);
+    else if (!e.isIntersecting) stop();
+  }, { threshold: .35 }).observe(scene);
+  document.getElementById('setup').addEventListener('click', (e) => {
+    const c = e.target.closest('#cCombos button'), st = e.target.closest('.c-step');
+    if (!c && !st) return;
+    if (e.target.closest('[data-badge]')) return;
+    stop(); scene.dataset.held = '1';
+    if (c) { ci = +c.dataset.i; step = 0; }
+    if (st) step = +st.dataset.step;
+    draw();
+  });
+  draw();
 })();

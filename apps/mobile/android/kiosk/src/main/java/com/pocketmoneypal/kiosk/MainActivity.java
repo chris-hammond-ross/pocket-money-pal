@@ -6,7 +6,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -17,8 +16,6 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -28,6 +25,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.pocketmoneypal.shell.ShellInsets;
 import com.pocketmoneypal.shell.ShellWebView;
 import com.pocketmoneypal.shell.ShellWebViewClient;
 
@@ -35,8 +33,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * The kids' screen: {@code /kiosk} from the server on this device, full screen like a game
- * (ADR 0001, ADR 0029). It holds no business logic. It starts the server, waits for it, and asks
+ * The kids' screen: {@code /kiosk} from the server on this device, as a standard landscape app
+ * with the status bar and navigation showing (ADR 0001, ADR 0029, ADR 0038). It holds no business logic. It starts the server, waits for it, and asks
  * once each for notifications and the battery-optimisation exemption. It's an ordinary app on a
  * family tablet, not a locked kiosk (ADR 0032): Back leaves it, the screen sleeps as usual, and
  * the server carries on in its service.
@@ -73,7 +71,6 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        hideSystemBars();
         web.onResume();
     }
 
@@ -81,12 +78,6 @@ public final class MainActivity extends Activity {
     protected void onPause() {
         web.onPause();
         super.onPause();
-    }
-
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) hideSystemBars();
     }
 
     @Override
@@ -101,7 +92,9 @@ public final class MainActivity extends Activity {
 
     private void buildViews() {
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.WHITE);
+        root.setBackgroundColor(getColor(com.pocketmoneypal.shell.R.color.kiosk_background));
+        // The page's navy behind the status bar and navigation, and nothing under them.
+        ShellInsets.fitBetweenSystemBars(this, root);
 
         web = new WebView(this);
         // JavaScript, sounds without a tap, the text size fixed at 100% (shared with every app).
@@ -118,7 +111,7 @@ public final class MainActivity extends Activity {
         status.setPadding(pad, pad, pad, pad);
         statusText = new TextView(this);
         statusText.setTextSize(22);
-        statusText.setTextColor(Color.rgb(0x16, 0x15, 0x25));
+        statusText.setTextColor(getColor(com.pocketmoneypal.shell.R.color.kiosk_text));
         statusText.setGravity(Gravity.CENTER);
         status.addView(statusText);
         retry = new Button(this);
@@ -232,29 +225,6 @@ public final class MainActivity extends Activity {
         return "http".equals(url.getScheme())
                 && ("localhost".equals(host) || "127.0.0.1".equals(host))
                 && url.getPort() == ServerService.PORT;
-    }
-
-    // ---------------------------------------------------------------------------------------
-    // Full screen: the system bars hidden (a swipe shows them for a moment).
-
-    @SuppressWarnings("deprecation")
-    private void hideSystemBars() {
-        if (Build.VERSION.SDK_INT >= 30) {
-            getWindow().setDecorFitsSystemWindows(false);
-            WindowInsetsController controller = getWindow().getInsetsController();
-            if (controller != null) {
-                controller.hide(WindowInsets.Type.systemBars());
-                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            }
-        } else {
-            getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                            | View.SYSTEM_UI_FLAG_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-        }
     }
 
     // ---------------------------------------------------------------------------------------

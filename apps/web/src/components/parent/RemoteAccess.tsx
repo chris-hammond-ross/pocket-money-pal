@@ -46,9 +46,9 @@ function connectProblem(err: unknown, mayLink: boolean): string {
       case 'licence-revoked':
         return 'This licence can’t be used. Contact support@pocketmoneypal.com.';
       case 'relay-unreachable':
-        return 'Can’t reach Pocket Money Pal’s remote access service. Check the PC’s internet connection and try again.';
+        return 'Can’t reach Pocket Money Pal’s remote access service. Check the family device’s internet connection and try again.';
       case 'update-needed':
-        return 'Update Pocket Money Pal on the family PC first.';
+        return 'Update Pocket Money Pal on the family device first.';
       case 'rate-limited':
         return 'That’s a lot of tries. Wait a minute, then try again.';
     }
@@ -61,10 +61,10 @@ function connectProblem(err: unknown, mayLink: boolean): string {
 const PROBLEM_TEXT: Record<TunnelProblem, string> = {
   'licence-expired': 'This licence has expired. Renew it at pocketmoneypal.com, then try again.',
   'licence-revoked': 'This licence can’t be used. Contact support@pocketmoneypal.com.',
-  moved: 'Remote access moved to another PC. Enter the licence key to move it back here.',
+  moved: 'Remote access moved to another device. Enter the licence key to move it back here.',
   'bad-secret':
-    'The remote access service doesn’t recognise this PC any more. Enter the licence key to connect again.',
-  'update-needed': 'Update Pocket Money Pal on the family PC first.',
+    'The remote access service doesn’t recognise this device any more. Enter the licence key to connect again.',
+  'update-needed': 'Update Pocket Money Pal on the family device first.',
 };
 
 /** Problems fixed by entering the key again, and those where "Try again" may do. */
@@ -105,7 +105,7 @@ function LicenceForm({ cta = 'Connect' }: { cta?: string }) {
       ui.notify({
         icon: '🌍',
         title: info.state === 'connected' ? 'Remote access is on' : 'Connecting…',
-        body: 'Phones can now reach the family PC from anywhere.',
+        body: 'Phones can now reach the family device from anywhere.',
       });
     },
     onError: (err) => {
@@ -181,8 +181,8 @@ function LicenceForm({ cta = 'Connect' }: { cta?: string }) {
           }
         >
           <p className={classes.note}>
-            This licence is in use on another PC. Move remote access to this PC? The other PC’s
-            phones will stop working remotely.
+            This licence is in use on another device. Move remote access to this device? The other
+            device’s phones will stop working remotely.
           </p>
           {connect.error &&
             !(connect.error instanceof ApiError && connect.error.code === 'licence-in-use') && (
@@ -243,8 +243,8 @@ function Connected({ info }: { info: RelayInfo }) {
       {!connecting && needed && isRelay && (
         <>
           <p>
-            The family PC is connected, but this phone is still on its old address. Switch it over
-            to install the app and use it from anywhere.
+            The family device is connected, but this phone is still on its old address. Switch it
+            over to install the app and use it from anywhere.
           </p>
           <MoveButton label={MOVE_LABEL} />
         </>
@@ -365,7 +365,8 @@ function Disconnect({ info }: { info: RelayInfo }) {
           {onRelay && (
             <p className={classes.error}>
               This phone is using remote access right now. It will lose the app until you open{' '}
-              {info.lanUrl ? `${info.lanUrl}/parent` : 'the PC’s home address'} on the home Wi-Fi.
+              {info.lanUrl ? `${info.lanUrl}/parent` : 'the family device’s home address'} on the
+              home Wi-Fi.
             </p>
           )}
         </Sheet>

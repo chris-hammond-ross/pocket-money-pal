@@ -5,7 +5,7 @@ A short guide for grown-ups. It assumes the app is installed and set up ([instal
 ## How it works
 
 - Chores are **quests**. Each has a time window: finish early for a bonus, on time for the normal points, or late and lose a few.
-- The kids tap a quest on the **kiosk** (the family PC's screen) when it's done. You check it on your **phone** and approve it, and the kiosk celebrates.
+- The kids tap a quest on the **kiosk** (the family device's screen) when it's done. You check it on your **phone** and approve it, and the kiosk celebrates.
 - Quests earn **points**. Once a week, at **payday**, points turn into **money** at the rate you set, and each child pours it into **jars**, one for each thing they're saving for.
 - Doing every quest every day builds a **streak**, and points add up to **levels**.
 
@@ -60,7 +60,7 @@ The **Players** tab has a card for each child: their streak, quests, points toda
 - **Bonus points:** the **+5**, **+10** and **−5** buttons further down give or take points straight away, for anything you like. The kiosk shows them land. They count towards payday but not towards levels.
 - **Sick day:** the button next to a child's card skips all their waiting quests today, so their streak is safe. Tap **Undo** to bring them back.
 - **Players:** tap a card to change a child's name, age, avatar or colour, or to remove them. **+ New player** adds one.
-- **Paired phones:** pair another grown-up's phone, or revoke a lost one. If every phone is lost (or one was paired in the wrong browser), use **Unpair all phones…** in the family PC's tray menu, then scan the QR code on the kids' screen to pair again ([installation guide](installation.md#troubleshooting)).
+- **Paired phones:** pair another grown-up's phone, or revoke a lost one. If every phone is lost (or one was paired in the wrong browser), use **Unpair all phones…** in the tray menu on Windows (on an Android tablet: Settings → Apps → PMP → Additional settings in the app), then scan the QR code on the kids' screen to pair again ([installation guide](installation.md#troubleshooting)).
 
 The **Setup** tab holds the family's settings, under the app's version number:
 
@@ -135,4 +135,4 @@ There's a big **level-up** moment when they reach a new level. During quiet hour
 
 ## When the PC is off
 
-Everything lives on the family PC, so most things need it on. With the installed app, from [remote access](installation.md#5-remote-access-and-the-phone-app) or [your own HTTPS address](installation.md#advanced-run-it-all-yourself), you can still **plan** while it's off: add, edit and delete quests, change the Week grid, and set up a holiday. The changes wait on your phone and are sent the next time you open the app with the PC on (sooner on Android, in the background). If another grown-up changed the same quest in the meantime, the app tells you whose change yours replaced.
+Everything lives on the family device, so most things need it on. With the installed app, from [remote access](installation.md#5-remote-access-and-the-phone-app) or [your own HTTPS address](installation.md#advanced-run-it-all-yourself), you can still **plan** while it's off: add, edit and delete quests, change the Week grid, and set up a holiday. The changes wait on your phone and are sent the next time you open the app with the PC on (sooner on Android, in the background). If another grown-up changed the same quest in the meantime, the app tells you whose change yours replaced.

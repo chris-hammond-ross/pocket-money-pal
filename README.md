@@ -1,6 +1,6 @@
 # Pocket Money Pal
 
-Pocket Money Pal turns chores and pocket money into a game for kids. A screen on the family PC shows each child's quests for the day and how long they have left to finish them, parents approve finished chores from their phones, and once a week the points become money that the kids save in jars for the things they want. It runs on the family PC and keeps all its data there, with no accounts needed.
+Pocket Money Pal turns chores and pocket money into a game for kids. A screen on the family device shows each child's quests for the day and how long they have left to finish them, parents approve finished chores from their phones, and once a week the points become money that the kids save in jars for the things they want. It runs on the family device and keeps all its data there, with no accounts needed.
 
 <table>
   <tr>

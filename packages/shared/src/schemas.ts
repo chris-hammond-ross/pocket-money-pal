@@ -118,6 +118,8 @@ export const healthSchema = z.object({
   build: z.string().nullable(),
   apiVersion: z.number().int(),
   platform: hostPlatformSchema,
+  /** `PMP_PWA=1`: the PWA install screen stays on offer beside the store button (ADR 0038). */
+  pwa: z.boolean(),
 });
 export type Health = z.infer<typeof healthSchema>;
 

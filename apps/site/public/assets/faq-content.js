@@ -3,6 +3,9 @@
   (session 9.6); edit the wording here from now on. Voice rules (README): parents first, short sentences, none
   of the banned words (licence, subscription, server, relay, cloud, HTTPS, …). Answers may contain {{support}} / {{hello}}.
 
+  Items marked android: true show only once the Android apps are live (SITE.ANDROID_LIVE); androidOff: true
+  only until then.
+
   For families buying lifetime access (remote access). People running it themselves go through the footer's
   "Set it up yourself" link, so "Can I try it first?" (free at home) was dropped.
 
@@ -19,6 +22,19 @@ window.FAQ = [
         q: 'What do I need?',
         a: 'A Windows computer for the kids’ screen (a family computer with a second monitor works brilliantly) and the grown-ups’ phones. We test on Android phones. iPhones should work, but we haven’t tried them yet. Mac is on its way.',
         tags: 'windows computer pc mac iphone android phone monitor screen tablet',
+        androidOff: true,
+      },
+      {
+        q: 'What do I need?',
+        a: 'A Windows computer or an Android tablet for the kids’ screen (a family computer with a second monitor works brilliantly), and the grown-ups’ phones. On an Android phone, get the Pocket Money Pal: Parent app. On an iPhone, scan the kids’ screen’s code with the camera. iPad, Mac and Linux are on their way.',
+        tags: 'windows computer pc mac linux ipad iphone android phone monitor screen tablet app',
+        android: true,
+      },
+      {
+        q: 'Which apps do I get?',
+        a: 'Two, both included: Kids Board for the kids’ screen (on Google Play for Android tablets, and called Pocket Money Pal in the Microsoft Store for Windows), and Pocket Money Pal: Parent for the grown-ups’ Android phones, on Google Play. iPhones use the camera for now.',
+        tags: 'apps kids board parent google play microsoft store android download install',
+        android: true,
       },
       {
         q: 'Is it really pay once?',
@@ -89,6 +105,12 @@ window.FAQ = [
         q: 'Any ads or tracking?',
         a: 'No ads, ever, and nothing in the app tracks you or the kids. This website counts visits without cookies.',
         tags: 'ads tracking cookies analytics',
+      },
+      {
+        q: 'Do notifications go through you?',
+        a: 'On an Android phone, the Parent app’s notifications pass through our notification service on their way to your phone. They’re sealed on your family’s computer and only your phone can open them: we can’t read them, and we don’t keep them.',
+        tags: 'notifications alerts push privacy android app',
+        android: true,
       },
     ],
   },

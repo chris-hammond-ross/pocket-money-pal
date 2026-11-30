@@ -89,7 +89,7 @@ export function PhoneQuestEditor({
     ui.notify({
       icon: '⏳',
       title: 'Saved on this phone',
-      body: 'It goes to the family PC as soon as this phone can reach it.',
+      body: 'It goes to the family device as soon as this phone can reach it.',
     });
   const save = useMutation({
     mutationFn: async ({ next, startAfter }: { next: SetupChore; startAfter: string | null }) => {

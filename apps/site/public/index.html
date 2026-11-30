@@ -521,6 +521,86 @@
   }
   @keyframes pg-in { from { opacity: 0; } }
   @keyframes pg-out { to { opacity: 0; } }
+
+  /* ===================== 03b · How to set up (09-apps/5-how-to-set-up/c, session 12.5) ===================== */
+  #setup h2 { margin-bottom: 18px; }
+  #setup .sub { margin-bottom: clamp(36px, 5vw, 56px); }
+  /* Desktop: the section fills a screen, its content centred, like Privacy and Lifetime access. */
+  @media (min-width: 901px) {
+    #setup { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  }
+  /* Drawn devices: a monitor on a stand, a tablet, a phone. The screen is .scr (anything inside it fills it). */
+  .s5-mon, .s5-tab, .s5-ph { position: relative; flex: none; }
+  .s5-mon .scr, .s5-tab .scr, .s5-ph .scr { position: relative; overflow: hidden; background: #0b0b20; }
+  .s5-mon .scr { aspect-ratio: 16 / 10; border: 6px solid #1c1d3a; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, .45); }
+  .s5-mon::before { content: ''; display: block; position: absolute; left: 50%; bottom: -22px; width: 14%; height: 22px; transform: translateX(-50%); background: linear-gradient(#2a2c5c, #1c1d3a); }
+  .s5-mon::after { content: ''; position: absolute; left: 50%; bottom: -28px; width: 34%; height: 7px; transform: translateX(-50%); border-radius: 6px; background: #2a2c5c; }
+  .s5-tab .scr { aspect-ratio: 16 / 10; border: 9px solid #15152e; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, .45); }
+  .s5-ph .scr { aspect-ratio: 9 / 19.5; border: 4px solid #15152e; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 12px 28px rgba(0, 0, 0, .45); }
+  .scr > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  /* Tiny device glyphs for lists */
+  .s5-ic { display: inline-block; flex: none; position: relative; width: 30px; height: 22px; }
+  .s5-ic::before { content: ''; position: absolute; inset: 0 0 5px; border: 2.5px solid currentColor; border-radius: 3px; }
+  .s5-ic.mon::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 0; height: 3px; border-radius: 2px; background: currentColor; }
+  .s5-ic.tab::before { inset: 1px 1px; border-radius: 5px; border-width: 3px; }
+  .s5-ic.ph { width: 16px; height: 24px; }
+  .s5-ic.ph::before { inset: 0; border-radius: 4px; }
+
+  .c-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+  .c-combos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+  .c-combos button { font: inherit; font-size: .88rem; color: var(--dim); background: none; border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; cursor: pointer; transition: all .2s; }
+  .c-combos button[aria-pressed="true"] { color: #2a2000; background: var(--gold); border-color: var(--gold); font-weight: 700; }
+  .c-scene { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 9%; height: 300px; padding-bottom: 34px; }
+  .c-scene::after { content: ''; position: absolute; left: 4%; right: 4%; bottom: 0; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(43, 45, 110, .9), transparent); }
+  .c-kids { transition: width .5s cubic-bezier(.4, 0, .2, 1); }
+  .c-kids.s5-mon { width: 340px; margin-bottom: 28px; }
+  .c-kids.s5-tab { width: 300px; margin-bottom: 8px; }
+  .c-ph { width: 92px; transition: transform .5s; }
+  .c-scene[data-step="1"] .c-ph { transform: translate(-14px, -18px) rotate(-6deg); }
+  .layer { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; display: grid; place-items: center; align-content: center; text-align: center; }
+  .c-scene[data-step="0"] .l0, .c-scene[data-step="1"] .l1, .c-scene[data-step="2"] .l2 { opacity: 1; }
+  .c-scene[data-step="1"] .c-kids .l0 { opacity: 1; }
+  .k-code { background: #0f1024; gap: 6px; }
+  .k-code svg { width: 34%; background: #fff; padding: 5px; border-radius: 6px; }
+  .k-code span { font-family: var(--font-pixel); font-size: 7px; color: var(--gold); letter-spacing: 1px; }
+  .p-store { background: #f3f3f7; color: #1c1d3a; gap: 6px; padding: 8px; }
+  .p-store .pi { width: 38px; height: 38px; border-radius: 10px; }
+  .p-store b { font-size: 9px; line-height: 1.2; }
+  .p-store i { font-style: normal; font-size: 8px; font-weight: 700; color: #fff; background: #1a73e8; border-radius: 99px; padding: 3px 12px; }
+  .p-store.apple i { background: #0a84ff; }
+  .p-cam { background: #111; }
+  .p-cam svg { width: 70%; background: #fff; padding: 3px; border-radius: 3px; opacity: .85; }
+  .p-cam::before { content: ''; position: absolute; inset: 22% 10%; border: 2px solid var(--bonus); border-radius: 8px; }
+  .p-cam::after { content: ''; position: absolute; left: 12%; right: 12%; height: 2px; background: var(--bonus); box-shadow: 0 0 10px var(--bonus); top: 30%; animation: c-scan 1.1s ease-in-out infinite alternate; }
+  @keyframes c-scan { to { top: 70%; } }
+  .c-beam { position: absolute; bottom: 120px; left: 50%; width: 9%; border-top: 3px dotted var(--bonus); opacity: 0; transition: opacity .3s; transform: translateX(10%); }
+  .c-scene[data-step="1"] .c-beam { opacity: 1; animation: c-beam .6s linear infinite; }
+  @keyframes c-beam { 50% { opacity: .35; } }
+  .c-done { position: absolute; top: 4px; left: 50%; transform: translateX(-50%) scale(.6); opacity: 0; transition: all .4s cubic-bezier(.3, 1.6, .6, 1); font-family: var(--font-pixel); font-size: 10px; color: #06331d; background: var(--bonus); border-radius: 99px; padding: 8px 14px; white-space: nowrap; }
+  .c-scene[data-step="2"] .c-done { opacity: 1; transform: translateX(-50%) scale(1); }
+  .c-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .c-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 10px; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; cursor: pointer; opacity: .6; transition: opacity .25s, border-color .25s, transform .25s, background .25s; }
+  .c-step .n { font-family: var(--font-pixel); font-size: 11px; color: var(--gold); padding-top: 4px; grid-row: span 3; }
+  .c-step b { font-size: 1.05rem; }
+  .c-step small { color: #c9ccf2; line-height: 1.45; font-size: .92rem; }
+  .c-step .bd { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; min-height: 0; }
+  .c-step[aria-current="step"] { opacity: 1; border-color: var(--bonus); background: color-mix(in srgb, var(--bonus) 8%, var(--panel)); transform: translateX(4px); }
+  .c-all { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: clamp(30px, 4vw, 48px); }
+  .c-all > div { background: rgba(255, 255, 255, .03); border-radius: 16px; padding: 14px 16px; }
+  .c-all b { font-family: var(--font-pixel); font-size: 10px; letter-spacing: 1px; color: var(--dim); font-weight: 400; }
+  .c-all .of-os { margin-top: 10px; }
+  @media (max-width: 900px) { .c-wrap, .c-all { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) {
+    .c-scene { height: 220px; }
+    .c-kids.s5-mon { width: 220px; } .c-kids.s5-tab { width: 200px; } .c-ph { width: 64px; }
+    .c-beam { bottom: 90px; }
+    .k-code span { font-size: 5px; }
+  }
+  /* Production: a phone without a store app yet shows its camera from the start (no store page). */
+  .c-scene.no-store .p-store { display: none; }
+  .c-scene.no-store[data-step="0"] .c-ph .l1 { opacity: 1; }
+  .c-combos:empty { display: none; }
+  .of-done small a { color: var(--gold); }
 </style>
 </head>
 <body>
@@ -529,7 +609,7 @@
 <canvas class="sky" id="sky" aria-hidden="true"></canvas>
 <nav class="nav">
   <a class="brand" href="#"><img src="/assets/img/pig.svg" alt="" />Pocket Money Pal</a>
-  <div class="links"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#setup">Set up</a><a href="#pricing">Pricing</a></div>
   <button class="cta-small" data-buy>Get it</button>
 </nav>
 
@@ -610,7 +690,7 @@
 </header>
 </div>
 
-<button class="mute" id="mute">🔊 Sound on</button>
+<button class="mute" id="mute">🔇 Sound off</button>
 
 <!-- ===================== 02 · How it works ===================== -->
 <section class="wrap" id="how">
@@ -696,6 +776,39 @@
   </div>
 </section>
 
+<!-- ===================== 03b · How to set up (09-apps/5-how-to-set-up/c, session 12.5) ===================== -->
+<section class="wrap" id="setup">
+  <h2>HOW TO SET UP</h2>
+  <p class="sub">Three steps, about five minutes, on the screens you already have.</p>
+  <div class="c-wrap">
+    <div>
+      <div class="c-combos" id="cCombos" role="group" aria-label="Example setups"></div>
+      <div class="c-scene" id="cScene" data-step="0">
+        <div class="c-kids s5-mon" id="cKids"><div class="scr">
+          <div class="layer l0 k-code"><svg class="qr" viewBox="0 0 25 25"></svg><span>SCAN ME</span></div>
+          <div class="layer l2"><img src="/assets/img/kiosk.png" alt="" /></div>
+        </div></div>
+        <div class="c-beam"></div>
+        <div class="c-ph s5-ph"><div class="scr">
+          <div class="layer l0 p-store" id="cStore"><span class="pi"><img src="/assets/img/pig.svg" alt="" /></span><b>Pocket Money Pal: Parent</b><i>Get</i></div>
+          <div class="layer l1 p-cam"><svg class="qr" viewBox="0 0 25 25"></svg></div>
+          <div class="layer l2"><img src="/assets/img/phone-day.png" alt="" /></div>
+        </div></div>
+        <div class="c-done">PAIRED! ✓</div>
+      </div>
+    </div>
+    <ol class="c-steps" id="cSteps">
+      <li><div class="c-step" role="button" tabindex="0" data-step="0"><span class="n">01</span><b id="cS1">Get Pocket Money Pal on the Windows computer</b><small>Type in the key from your email. A code shows on the screen.</small><span class="bd" id="cB1"></span></div></li>
+      <li><div class="c-step" role="button" tabindex="0" data-step="1"><span class="n">02</span><b id="cS2">Scan the code with your phone’s camera</b><small>Every grown-up does it on their own phone.</small><span class="bd" id="cB2"></span></div></li>
+      <li><div class="c-step" role="button" tabindex="0" data-step="2"><span class="n">03</span><b>Add your kids and their quests</b><small>From your phone. Set up the week once; it repeats by itself.</small></div></li>
+    </ol>
+  </div>
+  <div class="c-all">
+    <div><b>THE KIDS' SCREEN RUNS ON</b><div class="of-os"><span class="now">✓ Windows</span><span class="now" data-android hidden>✓ Android tablets</span><span data-android hidden>iPad · soon</span><span data-android-off>Tablets · soon</span><span>Linux · soon</span><span>Mac · soon</span></div></div>
+    <div><b>GROWN-UPS' PHONES</b><div class="of-os"><span class="now">✓ Android</span><span class="now">✓ iPhone</span></div></div>
+  </div>
+</section>
+
 <!-- ===================== 04 · Lifetime access ===================== -->
 <section class="wrap" id="pricing">
   <h2>LIFETIME ACCESS</h2>
@@ -706,15 +819,17 @@
       <h3>One price. <span class="g">No monthly fee.</span></h3>
       <p>Pay <b class="of-p"></b> once and your family keeps Pocket Money Pal for good, with everything in it.</p>
       <ul class="of-list">
-        <li><span class="e">🖥️</span><div><b>The kids' screen</b><small>On your family's computer, for every child in the house.</small></div></li>
+        <li data-android-off><span class="e">🖥️</span><div><b>The kids' screen</b><small>On your family's computer, for every child in the house.</small></div></li>
+        <li data-android hidden><span class="e">🖥️</span><div><b>The kids' screen</b><small>On your family's computer or a tablet, for every child in the house.</small></div></li>
         <li><span class="e">📱</span><div><b>The app on every grown-up's phone</b><small>Approve chores and pay pocket money from the sofa, or from work.</small></div></li>
         <li><span class="e">✨</span><div><b>Every update, for free</b><small>New quests, sounds and features as they arrive. You never pay again.</small></div></li>
       </ul>
       <div class="of-need">
         <b>WHAT YOU NEED</b>
-        <p>A computer for the kids' screen (a family computer with a second monitor works brilliantly), and a phone for each grown-up.</p>
+        <p data-android-off>A computer for the kids' screen (a family computer with a second monitor works brilliantly), and a phone for each grown-up.</p>
+        <p data-android hidden>A computer or tablet for the kids' screen (a family computer with a second monitor works brilliantly), and a phone for each grown-up.</p>
         <div class="of-os">
-          <span class="now">✓ Windows</span><span>Mac · soon</span><span>Linux · soon</span><span>Tablets · soon</span>
+          <span class="now">✓ Windows</span><span class="now" data-android hidden>✓ Android tablets</span><span data-android hidden>iPad · soon</span><span data-android-off>Tablets · soon</span><span>Linux · soon</span><span>Mac · soon</span>
         </div>
       </div>
     </div>
@@ -749,8 +864,10 @@
           <h4 id="ofDoneTitle">You're family #<span class="of-n"></span>! 🎉</h4>
           <p id="ofDoneLine">We've emailed your key and download link to <b id="ofEmailDone"></b>.</p>
           <ol>
-            <li><div><b>Download it on your family's computer</b><small>Open the email there and tap the link, or go to pocketmoneypal.com/download.</small></div></li>
-            <li><div><b>Pair your phone</b><small>Point your phone's camera at the code on the screen.</small></div></li>
+            <li data-android-off><div><b>Download it on your family's computer</b><small>Open the email there and tap the link, or go to pocketmoneypal.com/download.</small></div></li>
+            <li data-android hidden><div><b>Set up the kids' screen</b><small>Open the email on the computer or tablet the kids will use and tap the link, or go to pocketmoneypal.com/download.</small></div></li>
+            <li data-android-off><div><b>Pair your phone</b><small>Point your phone's camera at the code on the screen.</small></div></li>
+            <li data-android hidden><div><b>Pair your phone</b><small>Scan the code on the screen with the Parent app, or your phone's camera. <a href="#setup">How to set up ↑</a></small></div></li>
             <li><div><b>Add your kids and their quests</b><small>Set up the week once; it repeats by itself.</small></div></li>
           </ol>
           <p class="of-help">Nothing after 10 minutes? Check your spam folder, or email <a class="of-support" href="mailto:support@pocketmoneypal.com">support@pocketmoneypal.com</a>.</p>
@@ -782,6 +899,7 @@
         <ul>
           <li><a href="#how">How it works</a></li>
           <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#setup">Set up</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="/faq" data-page>FAQ</a></li>
           <li><a class="ft-diy" href="#" target="_blank" rel="noopener">Set it up yourself</a></li>

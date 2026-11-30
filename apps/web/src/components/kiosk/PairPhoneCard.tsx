@@ -32,7 +32,10 @@ export function PairPhoneCard() {
       <div className={classes.pairQr} dangerouslySetInnerHTML={{ __html: qr }} />
       <div>
         <b>📱 Pair a parent phone</b>
-        <p>Grown-ups: scan with your phone’s camera to check chores from your phone.</p>
+        <p>
+          Grown-ups: scan with <b>Pocket Money Pal: Parent</b>, or your phone’s camera, to check
+          chores from your phone.
+        </p>
         <p className={classes.pairCode}>{formatPairingCode(invite.data.code)}</p>
       </div>
     </aside>

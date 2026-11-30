@@ -32,6 +32,11 @@ export interface Config {
   devClock: boolean;
   /** `PMP_PLATFORM=android`: run by the Android app (ADR 0029). Anything else is a PC. */
   platform: HostPlatform;
+  /**
+   * `PMP_PWA=1`: Android's Get the app screen also offers "Install without the app store" (on
+   * a secure origin), for families who avoid app stores (ADR 0033, ADR 0038).
+   */
+  pwa: boolean;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -51,5 +56,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     webDist: existsSync(resolve(webDist, 'index.html')) ? webDist : null,
     devClock: env.PMP_DEV_CLOCK === '1',
     platform: env.PMP_PLATFORM === 'android' ? 'android' : 'pc',
+    pwa: env.PMP_PWA === '1',
   };
 }

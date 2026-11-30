@@ -91,6 +91,23 @@
   }
   @keyframes pg-in { from { opacity: 0; } }
   @keyframes pg-out { to { opacity: 0; } }
+  /* Android tablets (round 09 · 1B, session 12.5): Kids Board for this tablet, Parent for your phone */
+  .pa { display: flex; align-items: center; gap: 14px; text-align: left; }
+  .pa b { display: block; font-size: 1.3rem; line-height: 1.15; }
+  .pa small { display: block; color: var(--dim); line-height: 1.4; }
+  .pa .pa-o { font-family: var(--font-pixel); font-size: 8px; letter-spacing: 1px; color: var(--gold); margin-bottom: 4px; }
+  .t1b-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: stretch; }
+  .t1b-c { display: flex; flex-direction: column; align-items: flex-start; }
+  .t1b-side { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+  .t1b-tag { font-family: var(--font-pixel); font-size: 9px; letter-spacing: 1px; color: var(--gold); margin-bottom: 14px; }
+  .t1b-side .t1b-tag { color: var(--dim); }
+  .t1b-c h3 { font-size: 1.7rem; margin: 14px 0 0; line-height: 1.1; }
+  .t1b-full { color: var(--dim); font-size: .85rem; margin: 3px 0 10px; }
+  .t1b-c p.t1b-what { color: #c9ccf2; line-height: 1.5; margin: 0 0 18px; flex: 1; }
+  .t1b-c small.t1b-also { display: block; color: var(--dim); font-size: .85rem; margin-top: 12px; line-height: 1.4; }
+  .t1b-next { margin-top: 14px; }
+  .t1b-next .dl-next { margin: 0; padding: 0; border: 0; }
+  @media (max-width: 600px) { .t1b-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -105,6 +122,39 @@
 
 <main class="dl-main">
 
+  <!-- On an Android tablet (round 09 · 1B), once the Android apps are live (SITE.ANDROID_LIVE) -->
+  <section class="dl-view" id="dlTab" hidden>
+    <div class="dl-k">DOWNLOAD · ANDROID</div>
+    <h1>Two apps. <span class="g">One for the kids, one for you.</span></h1>
+    <p class="dl-lead">Put Kids Board on this tablet for the kids, and the Parent app on your phone.</p>
+    <div class="t1b-grid">
+      <div class="dl-card t1b-c">
+        <div class="t1b-tag">ON THIS TABLET</div>
+        <span class="pi pi-lg"><img src="/assets/img/pig.svg" alt="" /></span>
+        <h3>Kids Board</h3><div class="t1b-full">Pocket Money Pal: Kids Board</div>
+        <p class="t1b-what">The kids' screen: today's quests, savings goals and celebrations.</p>
+        <span data-pb="kiosk"></span>
+        <small class="t1b-also">Also on Windows computers.</small>
+      </div>
+      <div class="t1b-c t1b-side">
+        <div class="t1b-tag">ON YOUR PHONE</div>
+        <span class="pi pi-lg"><img src="/assets/img/pig.svg" alt="" /></span>
+        <h3>Parent</h3><div class="t1b-full">Pocket Money Pal: Parent</div>
+        <p class="t1b-what">Approve chores and pay pocket money, at home or away.</p>
+        <span data-pb="parent"></span>
+        <small class="t1b-also">On an iPhone? Nothing to download yet: point the camera at the kids' screen's code.</small>
+      </div>
+    </div>
+    <div class="dl-card t1b-next"><div class="dl-next"><b class="t">WHAT HAPPENS NEXT</b>
+        <ol>
+          <li><div><b>Open Kids Board</b><small>It shows a code on the screen. Keep the tablet plugged in, somewhere the kids can reach it.</small></div></li>
+          <li><div><b>Get the app on your phone</b><small>Install Pocket Money Pal: Parent, then scan the code. On an iPhone, just point the camera at it.</small></div></li>
+          <li><div><b>Use your phone away from home</b><small>In the Parent app, go to Setup → Remote access and enter the key from your email.</small></div></li>
+        </ol>
+    </div></div>
+    <p class="dl-swap">Setting up the family computer instead? <button type="button" data-show="dlWin">Get it for Windows</button></p>
+  </section>
+
   <!-- On Windows -->
   <section class="dl-view" id="dlWin" hidden>
     <div class="dl-k">DOWNLOAD · WINDOWS</div>
@@ -116,7 +166,8 @@
         <b class="t">WHAT HAPPENS NEXT</b>
         <ol>
           <li><div><b>Run it</b><small>Open the installer you just downloaded. It puts Pocket Money Pal on the computer, then opens it.</small></div></li>
-          <li><div><b>Pair your phone</b><small>The kids' screen opens with a code. Point your phone's camera at it.</small></div></li>
+          <li data-android-off><div><b>Pair your phone</b><small>The kids' screen opens with a code. Point your phone's camera at it.</small></div></li>
+          <li data-android hidden><div><b>Get the app on your phone</b><small>Install Pocket Money Pal: Parent from Google Play, then scan the code on the kids' screen. On an iPhone, just point the camera at it.</small></div></li>
           <li><div><b>Use your phone away from home</b><small>On your phone, go to Setup → Remote access and enter the key from your email.</small></div></li>
         </ol>
       </div>
@@ -136,7 +187,8 @@
         <b class="t">WHAT HAPPENS NEXT</b>
         <ol>
           <li><div><b>Run it</b><small>If Windows says it "protected your PC", click More info, then Run anyway. When it asks about Network Command Shell, choose Yes.</small></div></li>
-          <li><div><b>Pair your phone</b><small>The kids' screen opens with a code. Point your phone's camera at it.</small></div></li>
+          <li data-android-off><div><b>Pair your phone</b><small>The kids' screen opens with a code. Point your phone's camera at it.</small></div></li>
+          <li data-android hidden><div><b>Get the app on your phone</b><small>Install Pocket Money Pal: Parent from Google Play, then scan the code on the kids' screen. On an iPhone, just point the camera at it.</small></div></li>
           <li><div><b>Use your phone away from home</b><small>On your phone, go to Setup → Remote access and enter the key from your email.</small></div></li>
         </ol>
       </div>
@@ -148,16 +200,19 @@
   <!-- On a phone, a tablet or a Mac -->
   <section class="dl-view" id="dlOther" hidden>
     <div class="dl-k">DOWNLOAD</div>
-    <h1>Open this page on your <span class="g">family's Windows computer.</span></h1>
-    <p class="dl-lead">Pocket Money Pal goes on the computer the kids will use. Your phone comes next: you'll pair it once it's installed.</p>
+    <h1 data-android-off>Open this page on your <span class="g">family's Windows computer.</span></h1>
+    <h1 data-android hidden>Open this page on <span class="g">the kids' computer or tablet.</span></h1>
+    <p class="dl-lead" data-android-off>Pocket Money Pal goes on the computer the kids will use. Your phone comes next: you'll pair it once it's installed.</p>
+    <p class="dl-lead" data-android hidden>Pocket Money Pal goes on the computer or tablet the kids will use. Your phone comes next: you'll pair it once it's installed.</p>
     <div class="dl-card">
       <div class="dl-addr" id="dlAddr">pocketmoneypal.com<wbr /><span>/download</span></div>
       <div class="dl-two">
         <button type="button" class="dl-btn dl-ghost" id="dlCopy">Copy the link</button>
         <a class="dl-btn dl-ghost" id="dlMail" href="mailto:?subject=Pocket%20Money%20Pal%20download&amp;body=Open%20this%20on%20the%20family%20computer%3A%20https%3A%2F%2Fpocketmoneypal.com%2Fdownload">✉️ Email it to me</a>
       </div>
-      <p class="dl-why">It runs on Windows for now. A family computer with a second monitor works brilliantly.</p>
-      <div class="dl-os"><span class="now">✓ Windows</span><span>Mac · soon</span><span>Linux · soon</span><span>Tablets · soon</span></div>
+      <p class="dl-why" data-android-off>It runs on Windows for now. A family computer with a second monitor works brilliantly.</p>
+      <p class="dl-why" data-android hidden>The kids' screen runs on a Windows computer or an Android tablet. A family computer with a second monitor works brilliantly.</p>
+      <div class="dl-os"><span class="now">✓ Windows</span><span class="now" data-android hidden>✓ Android tablets</span><span data-android hidden>iPad · soon</span><span>Mac · soon</span><span>Linux · soon</span><span data-android-off>Tablets · soon</span></div>
     </div>
     <p class="dl-swap">On Windows already? <button type="button" data-show="dlWin">Show the download</button></p>
   </section>

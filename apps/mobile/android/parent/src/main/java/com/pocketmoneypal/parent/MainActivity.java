@@ -6,8 +6,8 @@ import android.app.AlertDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
@@ -20,7 +20,6 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.view.WindowInsets;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -35,11 +34,14 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.android.installreferrer.api.InstallReferrerClient;
+import com.android.installreferrer.api.InstallReferrerStateListener;
 import com.google.mlkit.vision.barcode.common.Barcode;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 import com.pocketmoneypal.shell.NativeBridge;
+import com.pocketmoneypal.shell.ShellInsets;
 import com.pocketmoneypal.shell.ShellWebView;
 import com.pocketmoneypal.shell.ShellWebViewClient;
 
@@ -57,6 +59,9 @@ import java.util.List;
  *   <li><b>First run</b> (and after unpairing): "Scan the code on the family screen" with
  *       Google's code scanner, or type the address. The scanned link opens in the WebView and
  *       pairing is the normal web flow.
+ *   <li><b>Links from outside</b> ({@link Links}, ADR 0038): on the very first run, the kiosk QR's
+ *       link from Play's install referrer (Get the app); any time, an App Link on the relay or
+ *       the Get the app button's custom-scheme link. Each opens like a scan.
  *   <li><b>Addresses</b> ({@link Addresses}): opens the secure address (the relay) when it
  *       answers, the home address when it doesn't, and carries the device token between them.
  *       Turning on remote access switches the app over by itself.
@@ -78,6 +83,11 @@ public final class MainActivity extends Activity implements NativeBridge.Handler
     private static final int ASK_NOTIFICATIONS = 1;
     /** {@code NATIVE_OPEN_EVENT} in @pmp/shared. */
     private static final String OPEN_EVENT = "pmp:open";
+    private static final String PREFS = "parent";
+    /** Play's install referrer is read once, on the first run (ADR 0038). */
+    private static final String REFERRER_CHECKED = "referrerChecked";
+    /** How long the first run waits for Play's referrer before showing the scanner. */
+    private static final long REFERRER_WAIT_MS = 3_000;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private Addresses addresses;
@@ -108,7 +118,9 @@ public final class MainActivity extends Activity implements NativeBridge.Handler
         addresses = new Addresses(this);
         Notifications.createChannel(this);
         buildViews();
-        if (addresses.isEmpty()) showFirstRun();
+        String link = Links.fromOpened(getIntent().getDataString());
+        if (link != null) openPairingLink(link);
+        else if (addresses.isEmpty()) firstRunOrReferrer();
         else open(tappedPath(getIntent()));
     }
 
@@ -117,6 +129,12 @@ public final class MainActivity extends Activity implements NativeBridge.Handler
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        // A pairing link opened while the app runs (App Link, or the Get the app button).
+        String link = Links.fromOpened(intent.getDataString());
+        if (link != null) {
+            openPairingLink(link);
+            return;
+        }
         String path = intent.getStringExtra(Notifications.EXTRA_URL);
         if (path == null || !Notifications.isParentPath(path) || addresses.isEmpty()) return;
         String url = web.getUrl();
@@ -170,7 +188,7 @@ public final class MainActivity extends Activity implements NativeBridge.Handler
     private void buildViews() {
         content = new FrameLayout(this);
         content.setBackgroundColor(getColor(R.color.parent_background));
-        fitBetweenSystemBars(content);
+        ShellInsets.fitBetweenSystemBars(this, content);
 
         web = new WebView(this);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
@@ -207,34 +225,6 @@ public final class MainActivity extends Activity implements NativeBridge.Handler
         content.addView(status, matchParent());
 
         setContentView(content);
-    }
-
-    /**
-     * A standard app: the status bar and navigation show, with the page's navy behind them.
-     * Android 15+ draws every app edge to edge, so the content is padded by the bars (and by the
-     * keyboard, so it never covers a text box). Older versions are put edge to edge the same way,
-     * so it behaves alike everywhere.
-     */
-    @SuppressWarnings("deprecation")
-    private void fitBetweenSystemBars(View view) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            getWindow().setDecorFitsSystemWindows(false);
-            view.setOnApplyWindowInsetsListener((v, insets) -> {
-                Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                Insets ime = insets.getInsets(WindowInsets.Type.ime());
-                v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
-                return WindowInsets.CONSUMED;
-            });
-        } else {
-            view.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-            view.setOnApplyWindowInsetsListener((v, insets) -> {
-                v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
-                return insets.consumeSystemWindowInsets();
-            });
-        }
     }
 
     private void showFirstRun() {
@@ -468,10 +458,77 @@ public final class MainActivity extends Activity implements NativeBridge.Handler
                 Toast.makeText(this, R.string.not_a_code, Toast.LENGTH_LONG).show();
                 return;
             }
-            String origin = Addresses.originOf(url);
-            showStatus(R.string.connecting, null, false);
-            load(origin, url.toString(), false);
+            openPairingLink(url.toString());
         }, () -> { /* closed the scanner */ }, error -> Toast.makeText(this, R.string.scanner_failed, Toast.LENGTH_LONG).show());
+    }
+
+    /** A kiosk QR's link (scanned, from Play's referrer, or opened from outside): pairing in the WebView. */
+    private void openPairingLink(String link) {
+        Uri url = Uri.parse(link);
+        String origin = Addresses.originOf(url);
+        if (origin == null || !Addresses.isPairingLink(url)) {
+            if (addresses.isEmpty()) showFirstRun();
+            return;
+        }
+        showStatus(R.string.connecting, null, false);
+        load(origin, url.toString(), false);
+    }
+
+    /**
+     * The very first run: installed from Get the app, Play's install referrer holds the link the
+     * phone scanned, so the app opens already pairing (ADR 0038). Read once; anything else (an
+     * organic install, no Play, a slow answer) shows the scanner.
+     */
+    private void firstRunOrReferrer() {
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        if (prefs.getBoolean(REFERRER_CHECKED, false)) {
+            showFirstRun();
+            return;
+        }
+        prefs.edit().putBoolean(REFERRER_CHECKED, true).apply();
+        showStatus(R.string.connecting, null, false);
+        int id = ++openId;
+        Runnable giveUp = () -> {
+            if (id == openId) showFirstRun();
+        };
+        main.postDelayed(giveUp, REFERRER_WAIT_MS);
+        InstallReferrerClient client = InstallReferrerClient.newBuilder(this).build();
+        try {
+            client.startConnection(new InstallReferrerStateListener() {
+                @Override
+                public void onInstallReferrerSetupFinished(int response) {
+                    String link = null;
+                    if (response == InstallReferrerClient.InstallReferrerResponse.OK) {
+                        try {
+                            link = Links.fromReferrer(client.getInstallReferrer().getInstallReferrer());
+                        } catch (Exception e) {
+                            Log.w(TAG, "couldn't read the install referrer", e);
+                        }
+                    }
+                    client.endConnection();
+                    String found = link;
+                    main.post(() -> {
+                        if (id != openId) return; // gave up already, or the parent moved on
+                        main.removeCallbacks(giveUp);
+                        if (found != null) {
+                            Log.i(TAG, "opening the link from the install referrer");
+                            openPairingLink(found);
+                        } else {
+                            showFirstRun();
+                        }
+                    });
+                }
+
+                @Override
+                public void onInstallReferrerServiceDisconnected() {
+                    // Answered already, or never will: giveUp shows the scanner.
+                }
+            });
+        } catch (RuntimeException e) {
+            Log.w(TAG, "no install referrer service", e);
+            main.removeCallbacks(giveUp);
+            showFirstRun();
+        }
     }
 
     private void askForAddress() {

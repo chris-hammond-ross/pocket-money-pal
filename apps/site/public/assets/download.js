@@ -2,13 +2,16 @@
   const $ = (id) => document.getElementById(id);
   $('lpYear').textContent = new Date().getFullYear();
 
-  // ---- Which view: Windows desktops get the download; phones, tablets and Macs get "open this there" ----
+  // ---- Which view: Windows desktops get the download; Android tablets get the two apps (once the Android
+  //      apps are live, SITE.ANDROID_LIVE); phones, other tablets and Macs get "open this there" ----
   const ua = navigator.userAgent;
   const platform = (navigator.userAgentData && navigator.userAgentData.platform) || '';
   const mobile = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|Mobile/i.test(ua);
   const windows = !mobile && (platform === 'Windows' || /Windows NT/.test(ua));
-  const show = (id) => { for (const v of ['dlWin', 'dlExe', 'dlOther']) $(v).hidden = v !== id; };
-  show(windows ? 'dlWin' : 'dlOther');
+  // Android phones say "Mobile"; tablets don't.
+  const androidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+  const show = (id) => { for (const v of ['dlTab', 'dlWin', 'dlExe', 'dlOther']) $(v).hidden = v !== id; };
+  show(windows ? 'dlWin' : androidTablet && SITE.ANDROID_LIVE ? 'dlTab' : 'dlOther');
   document.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => { SITE.play('whoosh', .3); show(b.dataset.show); }));
 
   $('dlGet').addEventListener('click', () => SITE.play('coin', .5));

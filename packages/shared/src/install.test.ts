@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
+  appLinkBrowserOf,
   asksPushHere,
   finishSetupShows,
+  getAppLinkOf,
+  getTheAppOf,
+  playStoreUrl,
   installDeviceOf,
   chromeIntentUrl,
   installBrowserOf,
   installRouteOf,
   safariVersionOf,
   type FinishSetupState,
+  type GetTheAppState,
   type InstallHints,
 } from './install';
 
@@ -187,6 +192,7 @@ describe('finishSetupShows', () => {
     installed: false,
     device: 'android',
     inApp: false,
+    chosenWeb: true,
   };
 
   it('shows on a phone just paired over HTTPS', () => {
@@ -214,6 +220,130 @@ describe('finishSetupShows', () => {
 
   it('never shows inside the native parents’ app', () => {
     expect(finishSetupShows({ ...ready, inApp: true })).toBe(false);
+  });
+
+  it('shows on Android only when the parent chose it over Play', () => {
+    expect(finishSetupShows({ ...ready, chosenWeb: false })).toBe(false);
+    // iPhones and iPads have no store app yet: the screen still shows there.
+    expect(finishSetupShows({ ...ready, device: 'iphone', chosenWeb: false })).toBe(true);
+    expect(finishSetupShows({ ...ready, device: 'ipad', chosenWeb: false })).toBe(true);
+  });
+});
+
+// ADR 0033, "What a phone sees after scanning a kiosk QR": one test per row.
+describe('getTheAppOf', () => {
+  const android: GetTheAppState = {
+    inApp: false,
+    device: 'android',
+    secure: true,
+    pwa: false,
+    chosenWeb: false,
+  };
+
+  it('inside the native app: nothing, straight to pairing', () => {
+    expect(getTheAppOf({ ...android, inApp: true })).toEqual({ store: null, pwaLink: false });
+    expect(getTheAppOf({ ...android, inApp: true, pwa: true })).toEqual({
+      store: null,
+      pwaLink: false,
+    });
+  });
+
+  it('in a browser with a store app for this phone: one Play button, nothing else', () => {
+    expect(getTheAppOf(android)).toEqual({ store: 'play', pwaLink: false });
+    // Plain http:// (a hands-on family on the LAN) too: the app works on any address.
+    expect(getTheAppOf({ ...android, secure: false })).toEqual({ store: 'play', pwaLink: false });
+  });
+
+  it('with PMP_PWA=1 on a secure origin: the button plus "Install without the app store"', () => {
+    expect(getTheAppOf({ ...android, pwa: true })).toEqual({ store: 'play', pwaLink: true });
+    // Not on plain http://, where a PWA can't install.
+    expect(getTheAppOf({ ...android, pwa: true, secure: false })).toEqual({
+      store: 'play',
+      pwaLink: false,
+    });
+  });
+
+  it('once the parent took the link: no Get the app, on to pairing and the install screen', () => {
+    expect(getTheAppOf({ ...android, pwa: true, chosenWeb: true })).toEqual({
+      store: null,
+      pwaLink: false,
+    });
+    // The choice counts only where the link could be offered.
+    expect(getTheAppOf({ ...android, chosenWeb: true })).toEqual({ store: 'play', pwaLink: false });
+  });
+
+  it('no store app for this phone yet (iPhone, iPad): no Get the app, today’s install screen', () => {
+    expect(getTheAppOf({ ...android, device: 'iphone' })).toEqual({ store: null, pwaLink: false });
+    expect(getTheAppOf({ ...android, device: 'ipad', pwa: true })).toEqual({
+      store: null,
+      pwaLink: false,
+    });
+  });
+
+  it('anything else (a desktop browser): a browser tab, as today', () => {
+    expect(getTheAppOf({ ...android, device: 'desktop' })).toEqual({ store: null, pwaLink: false });
+  });
+});
+
+describe('playStoreUrl', () => {
+  it('carries the pairing link as the install referrer, encoded twice', () => {
+    const url = new URL(playStoreUrl('https://abc.pocketmoneypal.app/parent/pair?code=K7QM4PXD'));
+    expect(url.origin + url.pathname).toBe('https://play.google.com/store/apps/details');
+    expect(url.searchParams.get('id')).toBe('com.pocketmoneypal.parent');
+    // Play hands the app the referrer as it was given: a query string of its own.
+    const referrer = new URL(`x:?${url.searchParams.get('referrer') ?? ''}`).searchParams;
+    expect(referrer.get('pmp_url')).toBe(
+      'https://abc.pocketmoneypal.app/parent/pair?code=K7QM4PXD',
+    );
+  });
+
+  it('keeps a setup link’s token and a LAN address intact', () => {
+    const link = 'http://192.168.1.20:4789/setup?token=a+b/c=&x=1';
+    const url = new URL(playStoreUrl(link));
+    expect(
+      new URL(`x:?${url.searchParams.get('referrer') ?? ''}`).searchParams.get('pmp_url'),
+    ).toBe(link);
+  });
+});
+
+describe('appLinkBrowserOf', () => {
+  const hints = { userAgent: UA.androidChrome, maxTouchPoints: 5, brands: null, duckDuckGo: false };
+
+  it('counts a Chrome-like Android browser as Chrome on plain http://, where it lists no brands', () => {
+    expect(appLinkBrowserOf(hints)).toBe('chrome');
+  });
+
+  it('goes by the brands where there are some, and never guesses for DuckDuckGo or an app’s browser', () => {
+    expect(appLinkBrowserOf({ ...hints, brands: ['Chromium', 'Android WebView'] })).toBe('other');
+    expect(appLinkBrowserOf({ ...hints, duckDuckGo: true })).toBe('other');
+    expect(
+      appLinkBrowserOf({ ...hints, userAgent: `${UA.androidChrome.replace(')', '; wv)')}` }),
+    ).toBe('in-app');
+    expect(appLinkBrowserOf({ ...hints, userAgent: UA.androidFirefox })).toBe('firefox');
+  });
+});
+
+describe('getAppLinkOf', () => {
+  const link = 'http://192.168.1.20:4789/parent/pair?code=K7QM4PXD';
+
+  it('Chrome, Samsung Internet and Edge: the app’s intent, falling back to Play', () => {
+    for (const browser of ['chrome', 'samsung', 'edge'] as const) {
+      const intent = getAppLinkOf(browser, link);
+      expect(intent).toMatch(/^intent:\/\/pair\?url=/);
+      expect(intent).toContain(';scheme=pocketmoneypal-parent;');
+      expect(intent).toContain(';package=com.pocketmoneypal.parent;');
+      expect(intent.endsWith(';end')).toBe(true);
+      const url = new URL(intent.replace(/^intent:/, 'x:').split('#')[0] ?? '');
+      expect(url.searchParams.get('url')).toBe(link);
+      const fallback = /S\.browser_fallback_url=([^;]+)/.exec(intent)?.[1] ?? '';
+      expect(decodeURIComponent(fallback)).toBe(playStoreUrl(link));
+    }
+  });
+
+  it('other browsers: the Play link itself', () => {
+    expect(getAppLinkOf('firefox', link)).toBe(playStoreUrl(link));
+    expect(getAppLinkOf('other', link)).toBe(playStoreUrl(link));
+    expect(getAppLinkOf('in-app', link)).toBe(playStoreUrl(link));
   });
 });
 

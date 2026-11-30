@@ -29,13 +29,13 @@ export function backupProblem(err: unknown): string {
       case 'backup-invalid':
         return 'That file isn’t a Pocket Money Pal backup, or it’s damaged.';
       case 'backup-newer':
-        return 'That backup was made by a newer version. Update the app on the family PC first.';
+        return 'That backup was made by a newer version. Update the app on the family device first.';
       case 'backup-old':
         return 'That backup is from an older version this copy can’t update.';
       case 'backup-gone':
         return 'That took too long. Pick the file again.';
       case 'setup-token':
-        return 'This setup link has expired. Scan the code on the family PC again.';
+        return 'This setup link has expired. Scan the code on the family device again.';
       case 'no-parent':
         return 'Pick which grown-up you are.';
     }

@@ -1303,6 +1303,11 @@
   }
 }
 
+/* Get the app's one button: "Get it on Google Play" stays on one line on a phone. */
+.getAppButton {
+  font-size: 22px;
+}
+
 .finishSteps {
   width: 100%;
   max-width: 420px;

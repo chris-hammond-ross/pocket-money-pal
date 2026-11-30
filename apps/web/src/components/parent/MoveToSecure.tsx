@@ -73,7 +73,7 @@ export function MoveButton({ label, className }: { label: string; className?: st
         </ArcadeButton>
         <p className={classes.note}>
           {pc === 'off'
-            ? 'The family PC needs to be on to send them, then this phone can move.'
+            ? 'The family device needs to be on to send them, then this phone can move.'
             : 'They were planned on this address, so they go before the phone moves.'}
         </p>
       </>

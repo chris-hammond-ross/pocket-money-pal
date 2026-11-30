@@ -14,6 +14,8 @@
   let group = 'All';
 
   for (const g of FAQ) for (const it of g.items) {
+    // The Android answers wait for the Android apps' launch (SITE.ANDROID_LIVE, session 12.5).
+    if (it.android ? !SITE.ANDROID_LIVE : it.androidOff && SITE.ANDROID_LIVE) continue;
     const c = document.createElement('article');
     c.className = 'fq-card' + (it.proposal ? ' proposal' : '');
     c.innerHTML = `<span class="fq-tag">${g.group}</span><h3></h3><p></p>`;

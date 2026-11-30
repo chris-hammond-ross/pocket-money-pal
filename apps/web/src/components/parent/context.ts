@@ -73,8 +73,8 @@ export function problemText(err: unknown): string {
     if (err.status === 409) return 'Someone else got there first. The list has been refreshed.';
     if (err.status === 400) return 'That doesn’t look right. Check it and try again.';
     if (err.status === 0 && canQueue()) {
-      return 'This needs the family PC to be on. Quests and holidays can be planned offline.';
+      return 'This needs the family device to be on. Quests and holidays can be planned offline.';
     }
   }
-  return 'Can’t reach the family PC. Check it’s on, and that this phone is online.';
+  return 'Can’t reach the family device. Check it’s on, and that this phone is online.';
 }

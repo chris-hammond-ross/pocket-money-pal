@@ -36,12 +36,13 @@ export function KioskTitleScreen() {
             <div dangerouslySetInnerHTML={{ __html: qr }} />
           ) : (
             <span className={classes.qrPlaceholder}>
-              {info.isError ? 'No setup code: open this screen on the family PC.' : '…'}
+              {info.isError ? 'No setup code: open this screen on the family device.' : '…'}
             </span>
           )}
         </div>
         <p className={classes.steps}>
-          Scan with your phone’s camera.{info.data?.secureUrl ? '' : ' Use the home Wi-Fi.'}
+          Scan with <b>Pocket Money Pal: Parent</b>, or your phone’s camera.
+          {info.data?.secureUrl ? '' : ' Use the home Wi-Fi.'}
           <br />
           It takes about 3 minutes.
         </p>
@@ -49,12 +50,12 @@ export function KioskTitleScreen() {
           <p className={classes.address}>
             {bases[0]}/setup
             {bases.length > 1 && (
-              <small>Not working? The PC is also at {bases.slice(1).join(', ')}</small>
+              <small>Not working? It’s also at {bases.slice(1).join(', ')}</small>
             )}
           </p>
         )}
         <Link to="/setup" className={classes.here}>
-          or set it up on this PC ▶
+          or set it up on this device ▶
         </Link>
       </div>
     </div>

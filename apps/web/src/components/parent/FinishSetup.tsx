@@ -20,6 +20,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../../lib/api';
 import { celebrate } from '../../lib/confetti';
 import {
+  CHOSE_WEB_PARAM,
   finishSetupPending,
   finishSetupState,
   forgetFinishSetup,
@@ -311,7 +312,10 @@ function OpenElsewhere({
     staleTime: MOVE_CODE_REFRESH_MS,
     refetchInterval: MOVE_CODE_REFRESH_MS,
   });
-  const link = move.data ? pairUrl(location.origin, move.data.code, true) : null;
+  // `web=1`: the parent chose the browser over Play already, so Chrome skips Get the app.
+  const link = move.data
+    ? `${pairUrl(location.origin, move.data.code, true)}&${CHOSE_WEB_PARAM}=1`
+    : null;
   const [copied, setCopied] = useState<'yes' | 'failed' | null>(null);
   const copy = () => {
     if (!link) return;
@@ -336,7 +340,7 @@ function OpenElsewhere({
       <div className={classes.finishGrow} />
       {move.isError ? (
         <p className={classes.finishNote}>
-          Can’t reach the family PC. Check it’s on, then{' '}
+          Can’t reach the family device. Check it’s on, then{' '}
           <button type="button" onClick={() => void move.refetch()}>
             try again
           </button>

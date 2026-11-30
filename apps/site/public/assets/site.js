@@ -27,6 +27,24 @@
     country: 'Australia', // the complete page's footer shows the flag (_shared/img/flag-au.svg)
     asset: (p) => base + p,
 
+    // The Android apps (session 12.5, ADR 0038) are in closed testing on Google Play. Until the production
+    // launch, everything that mentions them stays hidden: markup with data-android starts hidden and shows
+    // when this is true, and markup with data-android-off (today's wording) hides. Set true at launch.
+    ANDROID_LIVE: false,
+    stores: {
+      kiosk: 'https://play.google.com/store/apps/details?id=com.pocketmoneypal.kiosk',
+      parent: 'https://play.google.com/store/apps/details?id=com.pocketmoneypal.parent',
+      windows: 'https://apps.microsoft.com/detail/9N722H5CK1G0',
+    },
+    // An official store badge linking to an app: badge('kiosk' | 'parent' | 'windows', '' | 'sm' | 'big').
+    badge(app, size = '') {
+      const ms = app === 'windows';
+      const img = ms
+        ? '<img src="' + base + 'img/badge-microsoft.svg" alt="Get it from Microsoft" />'
+        : '<img src="' + base + 'img/badge-google-play.png" alt="Get it on Google Play" />';
+      return '<a class="pb' + (size ? ' pb-' + size : '') + '" href="' + this.stores[app] + '" target="_blank" rel="noopener" data-badge>' + img + '</a>';
+    },
+
     money(cents) {
       const whole = cents % 100 === 0;
       return this.currency + (cents / 100).toFixed(whole ? 0 : 2);
@@ -37,7 +55,20 @@
     },
 
     // Plays a sound from _shared/sounds. Only call from a click/tap handler.
-    muted: false,
+    // Sound is off until the visitor turns it on (the home page's button); the choice is remembered.
+    muted: (() => {
+      try {
+        return localStorage.getItem('pmp-sound') !== 'on';
+      } catch {
+        return true;
+      }
+    })(),
+    setMuted(muted) {
+      this.muted = muted;
+      try {
+        localStorage.setItem('pmp-sound', muted ? 'off' : 'on');
+      } catch {}
+    },
     _audio: {},
     play(name, volume = 0.5) {
       if (this.muted) return;
@@ -78,6 +109,15 @@
   };
 
   window.SITE = SITE;
+
+  // The Android switch, before the page's own script runs (site.js comes first).
+  document.querySelectorAll('[data-android]').forEach((el) => (el.hidden = !SITE.ANDROID_LIVE));
+  document.querySelectorAll('[data-android-off]').forEach((el) => (el.hidden = SITE.ANDROID_LIVE));
+  // Badges written as <span data-pb="kiosk|parent|windows" data-size="sm|big"></span> in the markup.
+  document.querySelectorAll('[data-pb]').forEach((el) => (el.outerHTML = SITE.badge(el.dataset.pb, el.dataset.size)));
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-badge]')) SITE.play('coin', 0.5);
+  });
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-buy]')) SITE.checkout();
   });

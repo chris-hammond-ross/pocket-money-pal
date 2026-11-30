@@ -9,7 +9,7 @@
 // Tokens: {{hello}} / {{support}} → the emails; [[text]] → a "to decide" placeholder.
 (function () {
   const LEGAL = {
-    updated: '7 November 2026',
+    updated: '29 November 2026',
 
     terms: {
       id: 'terms',
@@ -78,8 +78,8 @@
       sections: [
         {
           id: 'p-home', title: 'What stays at home', q: 'Can you see my family\'s information?',
-          plain: 'No. Names, chores, points, goals and money stay on your family\'s computer. We never see them.',
-          body: '<p>Everything you put into Pocket Money Pal (your children\'s names and photos, their chores, points, goals, pocket money and history) is stored on your family\'s computer. It is not sent to us, and we can\'t see it.</p>',
+          plain: 'No. Names, chores, points, goals and money stay on your family\'s computer (or the tablet running the kids\' screen). We never see them.',
+          body: '<p>Everything you put into Pocket Money Pal (your children\'s names and photos, their chores, points, goals, pocket money and history) is stored on your family\'s computer, or on the Android tablet if the kids\' screen runs there (the Pocket Money Pal: Kids Board app). It is not sent to us, and we can\'t see it.</p>',
         },
         {
           id: 'p-keep', title: 'What we collect', q: 'So what do you keep?',
@@ -92,6 +92,11 @@
           body: '<p>When you use your phone away from home, messages between your phone and your computer pass through our connection service, which is hosted by Cloudflare. They\'re encrypted on the way and passed straight through: we don\'t store them, read them or use them for anything else.</p>',
         },
         {
+          id: 'p-apps', title: 'The phone and tablet apps', q: 'What do the apps send anywhere?',
+          plain: 'Nothing about your family. Notifications pass through us sealed, so we can\'t read them.',
+          body: '<p>The Android apps, Pocket Money Pal: Kids Board and Pocket Money Pal: Parent, have no ads, no analytics and no tracking. The Parent app keeps your family\'s address and its pairing on your phone, and talks only to your family\'s computer or tablet.</p><p><b>Notifications.</b> When you turn on notifications in the Parent app, Google\'s Firebase Cloud Messaging gives your phone a delivery address. Your family\'s computer seals each notification so only your phone can open it, then sends it through our notification service (hosted by Cloudflare), which hands it to Google to deliver. We can\'t read notifications, and we don\'t keep them or the delivery address.</p><p><b>Installing.</b> When you install the Parent app from Google Play after scanning the kids\' screen\'s code, Google Play tells the app the link you scanned, so it opens ready to pair. That link stays on your phone. Scanning a code with the app uses Google Play services\' scanner, which reads the code on your phone and doesn\'t keep the picture.</p>',
+        },
+        {
           id: 'p-pay', title: 'Payments', q: 'Do you see my card details?',
           plain: 'No. Stripe handles the payment; we never see your card.',
           body: '<p>Payments are processed by Stripe. Your card details go straight to Stripe and never reach us. Stripe\'s use of your information is covered by its own privacy policy.</p>',
@@ -99,7 +104,7 @@
         {
           id: 'p-share', title: 'Who we share it with', q: 'Do you sell or share my information?',
           plain: 'Never sold. Only shared with the few services we need to run things.',
-          body: '<p>We never sell your information, show you ads, or share it with advertisers. We share it only with the services that help us run Pocket Money Pal: Stripe (payments), Cloudflare (this website and the connection service) and Resend (email) (sending your emails). Some of them store information outside Australia, including in the United States.</p><p>We\'ll also disclose information if the law requires us to.</p>',
+          body: '<p>We never sell your information, show you ads, or share it with advertisers. We share it only with the services that help us run Pocket Money Pal: Stripe (payments), Cloudflare (this website, the connection service and the notification service), Resend (sending your emails) and Google (Google Play, and delivering notifications to the Android Parent app). Some of them store information outside Australia, including in the United States.</p><p>We\'ll also disclose information if the law requires us to.</p>',
         },
         {
           id: 'p-kids', title: 'Children', q: 'Do my kids have accounts with you?',

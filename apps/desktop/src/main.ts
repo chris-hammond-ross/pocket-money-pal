@@ -262,8 +262,9 @@ async function unpairAllPhones(): Promise<void> {
     detail:
       'Every paired phone stops working with Pocket Money Pal straight away, including any ' +
       'that are lost. Nothing else changes: quests, points and money stay as they are.\n\n' +
-      'To pair a phone again, scan the QR code on the kids’ screen with the phone’s camera ' +
-      'and open it in Chrome (Safari on an iPhone). Then pair any other phones from that one.',
+      'To pair a phone again, open the Pocket Money Pal: Parent app on it and scan the code on ' +
+      'the kids’ screen. On an iPhone, scan it with the camera and open it in Safari. Then pair ' +
+      'any other phones from that one.',
     buttons: ['Unpair all phones', 'Cancel'],
     defaultId: 1,
     cancelId: 1,

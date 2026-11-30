@@ -47,7 +47,7 @@ function useSetPause(onDone: (pause: SchedulePause | null) => void) {
         ui.notify({
           icon: '⏳',
           title: 'Saved on this phone',
-          body: 'The holiday goes to the family PC as soon as this phone can reach it.',
+          body: 'The holiday goes to the family device as soon as this phone can reach it.',
         });
       }
     },

@@ -33,6 +33,7 @@ describe('server app', () => {
       build: null,
       apiVersion: API_VERSION,
       platform: 'pc',
+      pwa: false,
     });
     // Not built by esbuild and not under Electron: no version to report.
     expect(res.json().version).toBe(process.env.PMP_APP_VERSION || 'dev');
@@ -46,6 +47,18 @@ describe('server app', () => {
       expect(res.json()).toMatchObject({ ok: true, platform: 'android' });
     } finally {
       await android.close();
+      opened.close();
+    }
+  });
+
+  it('says in health when the PWA stays on offer (PMP_PWA=1, ADR 0038)', async () => {
+    const opened = openDb(':memory:', migrationsDir);
+    const pwa = await buildApp({ db: opened.db, webDist: null, pwa: true });
+    try {
+      const res = await pwa.inject({ method: 'GET', url: '/api/health' });
+      expect(res.json()).toMatchObject({ ok: true, pwa: true });
+    } finally {
+      await pwa.close();
       opened.close();
     }
   });

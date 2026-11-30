@@ -82,6 +82,8 @@ export interface AppOptions {
   onScheduleChanged?: () => void;
   /** What the server runs on (`PMP_PLATFORM`, ADR 0029): told to screens in `/api/health`. */
   platform?: HostPlatform;
+  /** `PMP_PWA=1` (ADR 0038): told to screens in `/api/health`. */
+  pwa?: boolean;
 }
 
 export async function buildApp({
@@ -100,6 +102,7 @@ export async function buildApp({
   migrationsDir = null,
   imageFetcher = createImageFetcher(),
   platform = 'pc',
+  pwa = false,
   onScheduleChanged,
 }: AppOptions): Promise<FastifyInstance> {
   // Trust X-Forwarded-For from loopback only: Vite's dev proxy (and a local HTTPS proxy such
@@ -167,6 +170,7 @@ export async function buildApp({
     uptimeSeconds: Math.round(process.uptime()),
     ...version(),
     platform,
+    pwa,
   }));
 
   app.get('/api/settings', async () => getSettings(db));
