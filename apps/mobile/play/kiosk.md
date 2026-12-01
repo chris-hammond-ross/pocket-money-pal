@@ -4,25 +4,23 @@
 
 **App name (30):** Pocket Money Pal: Kids
 
-**Short description (80):** Chores become quests: a shared screen for the kids' points, jars and payday.
+**Short description (80):** Set your kids chores for the week and help them reach their pocket money goals
 
 **Full description:**
 
-> Pocket Money Pal turns chores into a game the whole family can see. Put Pocket Money Pal: Kids on a tablet the kids walk past every day, and it becomes their quest board.
+> Pocket Money Pal turns chores into a game for your kids to follow along. Put Pocket Money Pal: Kids on a tablet and it becomes their quest board.
 >
-> **For the kids**
+> For the kids
 > • Today's quests, with points for every chore done
-> • Savings jars that fill up towards something they really want
+> • Kids set their pocket money savings goal (game, toy, device)
+> • Savings jars that fill up towards their goal
 > • Payday, celebrations, streaks and surprise quests
-> • No accounts or passwords: they just tap their name
 >
-> **For the grown-ups**
-> Approve chores, pay pocket money and plan the week from your phone with the free Pocket Money Pal: Parents app. Scan the code on the tablet and you're paired.
+> For the grown-ups
+> Approve chores, plan the week from your phone with the free Pocket Money Pal: Parents app. Scan the code on the tablet and you're paired.
 >
-> **Private by design**
-> Everything about your family stays on this tablet. No ads, no tracking, nothing sold. It works on your home Wi-Fi, and with lifetime access from pocketmoneypal.com you can approve from anywhere.
->
-> Keep the tablet plugged in: the app keeps running in the background so the grown-ups' phones can reach it.
+> Private by design
+> Everything about your family stays on this tablet. No accounts, no ads, no tracking.
 
 **Category:** Parenting. **Tags:** chores, pocket money, family.
 
@@ -65,7 +63,7 @@ Only when **remote access** is on (lifetime access), the family's data passes th
 | Data type                                                    | Collected | Shared | Ephemeral | Required                 | Purpose           |
 | ------------------------------------------------------------ | --------- | ------ | --------- | ------------------------ | ----------------- |
 | Personal info → Name (family first names)                    | Yes       | No     | Yes       | Optional (remote access) | App functionality |
-| Photos (players' pictures, if any)                           | Yes       | No     | Yes       | Optional                 | App functionality |
+| Personal info → Other info (children's ages)                 | Yes       | No     | Yes       | Optional (remote access) | App functionality |
 | App activity → Other user-generated content (quests, points) | Yes       | No     | Yes       | Optional                 | App functionality |
 | Financial info → Other (pocket money records)                | Yes       | No     | Yes       | Optional                 | App functionality |
 

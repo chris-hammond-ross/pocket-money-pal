@@ -4,23 +4,21 @@
 
 **App name (30):** Pocket Money Pal: Parents
 
-**Short description (80):** Approve chores and pay pocket money from your phone, at home or away.
+**Short description (80):** Set your kids chores for the week and help them reach their pocket money goals
 
 **Full description:**
 
-> The grown-ups' side of Pocket Money Pal. Kids claim chores on the kids' screen at home; you check them off from your phone.
+> The grown-ups side of Pocket Money Pal. Set chores to display on the kids screen, you check them off from your phone.
 >
-> • Approve claimed chores in a tap, or send them back with a note
-> • Pay pocket money on payday, and watch the savings jars fill
+> • Set chores for your kids to see on the family tablet or computer
+> • Help your child set savings goals, and watch the savings jars fill
 > • Plan the week, add quests and surprise challenges
-> • A notification when a child claims a chore or payday is ready
+> • A notification shows when a child claims a chore or payday is ready
 > • Every grown-up in the house can pair their own phone
 >
-> **Getting started:** you need Pocket Money Pal running on the kids' screen: Pocket Money Pal: Kids on an Android tablet, or Pocket Money Pal on a Windows computer. Scan the code it shows, and this phone is paired. No account, no password.
+> Getting started: you need Pocket Money Pal running on the kids screen: Pocket Money Pal: Kids on an Android tablet, or on a Windows computer. Scan the code it shows, and this phone is paired. No account, no password.
 >
-> **Private by design:** your family's information stays on your family's computer or tablet. This app talks only to it. No ads, no tracking.
->
-> Works on your home Wi-Fi. With lifetime access from pocketmoneypal.com, it works from anywhere.
+> Private by design: your family's information stays on your family's computer or tablet. This app talks only to it. No ads, no tracking.
 
 **Category:** Parenting.
 
@@ -54,7 +52,7 @@
 | ---------------------------------------------------------------- | --------- | ------ | --------- | ---------------------------------------------------------------------------- | --------------------------------- |
 | Device or other IDs (the FCM token and Firebase installation ID) | Yes       | No     | No        | Optional: only once notifications are turned on (auto-init is off, ADR 0037) | App functionality (notifications) |
 | Personal info → Name (family first names)                        | Yes       | No     | Yes       | Optional (remote access)                                                     | App functionality                 |
-| Photos (players' pictures, if any)                               | Yes       | No     | Yes       | Optional (remote access)                                                     | App functionality                 |
+| Personal info → Other info (children's ages)                     | Yes       | No     | Yes       | Optional (remote access)                                                     | App functionality                 |
 | App activity → Other user-generated content (quests, approvals)  | Yes       | No     | Yes       | Optional (remote access)                                                     | App functionality                 |
 | Financial info → Other (pocket money records)                    | Yes       | No     | Yes       | Optional (remote access)                                                     | App functionality                 |
 

@@ -11,12 +11,12 @@ Both launchers say **PMP**, with the same icon (the pig on `#161525`). Debug bui
 
 ## Graphics (`graphics/`)
 
-| File                 | Use                                                                                          |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| `icon-512.png`       | App icon, both apps (Play masks it itself)                                                   |
-| `feature-kiosk.png`  | Feature graphic, Kids (1024 × 500)                                                           |
-| `feature-parent.png` | Feature graphic, Parents (1024 × 500)                                                        |
-| `phone-*.png`        | Parent's phone screenshots: `screenshots/phone-*.png` padded to 844 × 1688, Play's 2:1 limit |
+| File                 | Use                                                                                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `icon-512.png`       | App icon, both apps (Play masks it itself)                                                                                 |
+| `feature-kiosk.png`  | Feature graphic, Kids (1024 × 500)                                                                                         |
+| `feature-parent.png` | Feature graphic, Parents (1024 × 500)                                                                                      |
+| `phone-*.png`        | The Parents app's screenshots, the same screens as `screenshots/phone-*.png` taken 422 wide (844 × 1688, Play's 2:1 limit) |
 
 The Kids app's screenshots are the guides' own: `screenshots/kiosk*.png` (1920 × 1080) work for phone, 7-inch and 10-inch tablet slots.
 

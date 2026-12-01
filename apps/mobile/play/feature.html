@@ -84,20 +84,22 @@
       const v = {
         kids: [
           'KIDS',
-          'Chores become',
-          'quests.',
-          'The kids’ screen: today’s quests, savings jars and celebrations.',
+          'Turn chores',
+          'into quests',
+          'Set chores, plan schedules, and help your children reach their pocket money goals',
         ],
         parents: [
           'PARENTS',
-          'Approve from',
-          'anywhere.',
-          'Check chores, pay pocket money and plan the week from your phone.',
+          'Turn chores',
+          'into quests',
+          'Set chores, plan schedules, and help your children reach their pocket money goals',
         ],
       }[location.hash.slice(1)];
       k.textContent = v[0];
       h.innerHTML = v[1] + '<em>' + v[2] + '</em>';
       p.textContent = v[3];
+      // A wider block keeps the smaller line to two lines.
+      document.querySelector('.t').style.maxWidth = '600px';
     </script>
   </body>
 </html>
