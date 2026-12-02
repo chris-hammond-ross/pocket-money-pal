@@ -9,7 +9,7 @@
 // Tokens: {{hello}} / {{support}} → the emails; [[text]] → a "to decide" placeholder.
 (function () {
   const LEGAL = {
-    updated: '29 November 2026',
+    updated: '2 December 2026',
 
     terms: {
       id: 'terms',
@@ -25,17 +25,17 @@
         {
           id: 't-what', title: 'What lifetime access includes', q: 'What do I get for my money?',
           plain: 'Pay once, and your whole household can use it for as long as the app exists, with every update included.',
-          body: '<p>Lifetime access is a one-off payment that lets one household use Pocket Money Pal on one family computer and on the phones of the grown-ups in that household, with as many children as you like.</p><p>It includes every update and new feature we release, for as long as we offer the app. There is nothing more to pay, and nothing renews.</p><p>The early-bird price is offered to the first 250 households. If the price changes later, it doesn\'t change what early-bird households have already paid for.</p>',
+          body: '<p>Lifetime access is a one-off payment that lets one household use Pocket Money Pal on one family computer or tablet and on the phones of the grown-ups in that household, with as many children as you like.</p><p>It includes every update and new feature we release, for as long as we offer the app. There is nothing more to pay, and nothing renews.</p><p>The early-bird price is offered to the first 250 households. If the price changes later, it doesn\'t change what early-bird households have already paid for.</p>',
         },
         {
           id: 't-need', title: 'What you need', q: 'What do I need to make it work?',
-          plain: 'A Windows computer for the kids\' screen, and your phones. Keeping them running (and backed up) is up to you.',
-          body: '<p>Pocket Money Pal runs on your family\'s computer (currently Windows; Mac and Linux are planned but not promised by a date) and is controlled from the grown-ups\' phones. You\'re responsible for the computer, the phones and your home internet, and for keeping them working and up to date.</p><p>Your family\'s information is stored on your computer, not with us, so we can\'t restore it if it\'s lost. The app lets you make a backup; we recommend you do so regularly.</p>',
+          plain: 'A Windows computer or an Android tablet for the kids\' screen, and your phones. Keeping them running (and backed up) is up to you.',
+          body: '<p>Pocket Money Pal runs on your family\'s computer or tablet (currently a Windows computer, or an Android tablet with the Pocket Money Pal: Kids app; Mac and Linux are planned but not promised by a date) and is controlled from the grown-ups\' phones, with the Pocket Money Pal: Parents app or a web browser. You\'re responsible for the computer or tablet, the phones and your home internet, and for keeping them working and up to date.</p><p>Your family\'s information is stored on your computer or tablet, not with us, so we can\'t restore it if it\'s lost. The app lets you make a backup; we recommend you do so regularly.</p>',
         },
         {
           id: 't-away', title: 'Using it away from home', q: 'What if you stop running the part that works away from home?',
           plain: 'At home it always keeps working. If we ever stop the away-from-home part, we\'ll tell you well in advance.',
-          body: '<p>When you use your phone away from home, messages between your phone and your family\'s computer pass through a connection service we run. We aim to keep it running all the time, but it may occasionally be unavailable, for example during maintenance.</p><p>If we ever decide to stop running it, we\'ll give you at least 90 days\' notice by email. Pocket Money Pal will keep working on your home Wi-Fi, and you\'ll still be able to set up your own way to reach it from outside the house.</p>',
+          body: '<p>When you use your phone away from home, messages between your phone and your family\'s computer or tablet pass through a connection service we run. We aim to keep it running all the time, but it may occasionally be unavailable, for example during maintenance.</p><p>If we ever decide to stop running it, we\'ll give you at least 90 days\' notice by email. Pocket Money Pal will keep working on your home Wi-Fi, and you\'ll still be able to set up your own way to reach it from outside the house.</p>',
         },
         {
           id: 't-refunds', title: 'Refunds', q: 'Can I get my money back?',
@@ -55,7 +55,7 @@
         {
           id: 't-liability', title: 'Our responsibility', q: 'What if something goes wrong?',
           plain: 'Tell us and we\'ll try to put it right. Your consumer rights always apply.',
-          body: '<p>We work hard to make Pocket Money Pal reliable, but we can\'t promise it will be free of faults. Apart from your rights under the Australian Consumer Law, and to the extent the law allows, we\'re not responsible for indirect losses, or for losses caused by your computer, phones, internet connection or other services we don\'t control.</p><p>Where the law allows us to limit our responsibility, it is limited to re-supplying the app or refunding what you paid.</p>',
+          body: '<p>We work hard to make Pocket Money Pal reliable, but we can\'t promise it will be free of faults. Apart from your rights under the Australian Consumer Law, and to the extent the law allows, we\'re not responsible for indirect losses, or for losses caused by your computer, tablet, phones, internet connection or other services we don\'t control.</p><p>Where the law allows us to limit our responsibility, it is limited to re-supplying the app or refunding what you paid.</p>',
         },
         {
           id: 't-diy', title: 'The free, set-it-up-yourself version', q: 'Do these terms cover the free version?',
@@ -79,7 +79,7 @@
         {
           id: 'p-home', title: 'What stays at home', q: 'Can you see my family\'s information?',
           plain: 'No. Names, chores, points, goals and money stay on your family\'s computer (or the tablet running the kids\' screen). We never see them.',
-          body: '<p>Everything you put into Pocket Money Pal (your children\'s names and photos, their chores, points, goals, pocket money and history) is stored on your family\'s computer, or on the Android tablet if the kids\' screen runs there (the Pocket Money Pal: Kids app). It is not sent to us, and we can\'t see it.</p>',
+          body: '<p>Everything you put into Pocket Money Pal (your children\'s names, their chores, points, goals, pocket money and history) is stored on your family\'s computer, or on the Android tablet if the kids\' screen runs there (the Pocket Money Pal: Kids app). It is not sent to us, and we can\'t see it.</p>',
         },
         {
           id: 'p-keep', title: 'What we collect', q: 'So what do you keep?',
