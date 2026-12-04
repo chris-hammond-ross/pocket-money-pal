@@ -45,9 +45,9 @@ android {
             buildConfigField("String", "RELAY_URL", "\"https://staging.pocketmoneypal.app\"")
         }
         release {
-            // The launcher label, the same on both apps (ADR 0038). The Play title is
+            // The launcher label, the same on both apps (ADR 0038, amended 2026-12-05). The Play title is
             // "Pocket Money Pal: Kids"; inside the code it's still the kiosk.
-            resValue("string", "app_name", "PMP")
+            resValue("string", "app_name", "Pocket Money Pal")
             buildConfigField("String", "RELAY_URL", "\"\"") // the server's default: production
         }
     }

@@ -39,7 +39,7 @@ Decisions: ADR 0029 (the spike) and ADR 0032 (this app).
 - **The bridge** (`NativeBridge` in `shell`) answers `info`, `scanQr`, `openExternal`, `session` and `push.*`, for the family's own addresses only.
 - **Notifications** (ADR 0037): the app acts as a Web Push browser. `Push` gets an FCM token and hands the page a subscription whose endpoint is the push gateway (`https://push.pocketmoneypal.app/v1/fcm/<token>`), with its own P-256 keys and auth secret (`PushKeys`, stored wrapped by a Keystore key). The page stores it on the server like a browser's. `PushService` decrypts what FCM delivers (`WebPushCrypto`, RFC 8291) and `Notifications` shows it on one channel, "Claims and family alerts"; a tap opens the message's page, in place when the app is open (the `pmp:open` event). FCM stays off until a parent turns notifications on. Only this app has Google services; the kiosk app has none.
 - **Firebase config:** `android/parent/google-services.json` (project `pocket-money-pal`, both packages), committed. It isn't a secret: its API key is restricted to the two packages and the signing certificates. The build fails without it.
-- **Launcher label** **PMP**, as the kiosk app, with the same icon (the kiosk's pig on navy, ADR 0038). Cleartext is allowed everywhere (LAN addresses can't be listed). `targetSdk` 36 needs no local-network permission; 37 will (ADR 0035).
+- **Launcher label** **Pocket Money Pal**, as the kiosk app, with the same icon (the pig on navy, ADR 0038). Cleartext is allowed everywhere (LAN addresses can't be listed). `targetSdk` 36 needs no local-network permission; 37 will (ADR 0035).
 
 Decisions: ADR 0033, ADR 0035 and ADR 0037.
 
@@ -84,7 +84,7 @@ Back up both files together, somewhere private (a password manager's file attach
 
 ## Icons
 
-`scripts/android-icons.ps1` makes the kiosk's launcher icons from `apps/desktop/build/icon.png`. The notification and themed icons are the pig's outline, as vectors in `res/drawable/`. The parents' app uses the same foreground PNGs and background (`@color/icon_background`): one icon for both apps (ADR 0038).
+`scripts/android-icons.ps1` makes both apps' launcher icons: the adaptive foreground from the parents' PWA maskable icon (`apps/web/public/parent/icon-maskable-512.png`), and the kiosk's legacy icon from `apps/desktop/build/icon.png`. The notification and themed icons are the pig's outline, as vectors in `res/drawable/`. Both apps get the same foreground PNGs and background (`@color/icon_background`): one icon for both apps (ADR 0038).
 
 ## Play listings
 
