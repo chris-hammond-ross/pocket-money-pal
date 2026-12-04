@@ -7,12 +7,32 @@ import type { HostPlatform } from './schemas';
 import { tunnelProblemSchema } from './tunnel';
 
 /**
- * Whether the app may send people to pocketmoneypal.com to buy or renew a licence. Not when
- * the server runs in the Android app (ADR 0029): Play allows a licence bought elsewhere only
- * if the app neither sells it nor points the way to buying it. Entering a key is fine.
+ * Whether the app may send people to pocketmoneypal.com to buy or renew a licence. Not in a
+ * Play app (ADR 0029, ADR 0039): not when the server runs in the Android kiosk app, and not
+ * in the parents' app (`inApp`). Play allows a licence bought elsewhere only if the app
+ * neither sells it nor points the way to buying it. Entering a key is fine.
  */
-export function mayLinkToPurchase(platform: HostPlatform): boolean {
-  return platform !== 'android';
+export function mayLinkToPurchase(platform: HostPlatform, inApp = false): boolean {
+  return platform !== 'android' && !inApp;
+}
+
+/**
+ * The word a self-hoster types into the licence field to set up without a licence (spec 010,
+ * ADR 0039). The README gives it; nothing on screen does. Read like a key: spaces, dashes
+ * and case don't matter.
+ */
+export const SELF_HOSTED_CODE_WORD = 'SELF-HOSTED';
+
+/**
+ * What's typed in the licence field, against the code word: `complete` once it's all there,
+ * `partial` while it could still become it (so the field leaves it as typed instead of
+ * formatting it as a key), else null.
+ */
+export function selfHostedCodeWordOf(input: string): 'complete' | 'partial' | null {
+  const flat = input.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const word = SELF_HOSTED_CODE_WORD.replace(/[^A-Z0-9]/g, '');
+  if (flat === word) return 'complete';
+  return flat !== '' && word.startsWith(flat) ? 'partial' : null;
 }
 
 /**
@@ -45,6 +65,17 @@ export function formatLicenceKey(input: string): string {
   );
   const groups = body.match(new RegExp(`.{1,${LICENCE_GROUP}}`, 'g')) ?? [];
   return [LICENCE_PREFIX, ...groups].join('-');
+}
+
+/**
+ * Whether what's typed is a whole key: all 20 characters after the prefix, once formatted.
+ * Not `normaliseLicenceKey(…).length`: that keeps a leading "PMP" until all 23 are there
+ * (a key may start with PMP), so "PMP" and 17 characters would count as 20.
+ */
+export function isCompleteLicenceKey(input: string): boolean {
+  const formatted = formatLicenceKey(input);
+  if (!formatted.startsWith(`${LICENCE_PREFIX}-`)) return false;
+  return formatted.slice(LICENCE_PREFIX.length).replace(/-/g, '').length === LICENCE_KEY_LENGTH;
 }
 
 /**

@@ -4,7 +4,7 @@
  */
 import type { ChoreLibraryItem } from './library';
 import { formatMoney } from './money';
-import type { SetupChore, SetupDraft } from './schemas';
+import { SETUP_STAGES, type SetupChore, type SetupDraft, type SetupStage } from './schemas';
 
 /** Avatars offered in the player editor's carousel. */
 export const AVATAR_CHOICES = [
@@ -121,4 +121,19 @@ export function formatRate(cents: number, currency: string, locale?: string): st
     if (['USD', 'EUR', 'CAD', 'AUD', 'NZD'].includes(currency)) return `${cents}¢`;
   }
   return formatMoney(cents, currency, locale);
+}
+
+/** The stages this setup goes through (spec 010): the licence stage only where it's offered. */
+export function setupStagesOf(licenceStep: boolean): readonly SetupStage[] {
+  return licenceStep ? SETUP_STAGES : SETUP_STAGES.filter((s) => s !== 'licence');
+}
+
+/**
+ * Where a saved draft's stage lands in `stages`: itself, or the next stage when it isn't
+ * there (a draft left on the licence stage, on a PC that no longer offers it).
+ */
+export function setupStageIn(stages: readonly SetupStage[], stage: SetupStage): SetupStage {
+  if (stages.includes(stage)) return stage;
+  const after = SETUP_STAGES.slice(SETUP_STAGES.indexOf(stage) + 1).find((s) => stages.includes(s));
+  return after ?? stages[stages.length - 1]!;
 }

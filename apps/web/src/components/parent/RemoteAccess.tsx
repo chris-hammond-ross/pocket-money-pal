@@ -16,6 +16,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { api, ApiError } from '../../lib/api';
+import { isNativeShell } from '../../lib/native';
 import { sound } from '../../lib/sounds';
 import { ArcadeButton, CloseButton, Sheet } from '../arcade';
 import { MOVE_LABEL, MoveButton, useMoveTarget } from './MoveToSecure';
@@ -25,16 +26,17 @@ import classes from './parent.module.css';
 const SITE = 'https://pocketmoneypal.com';
 
 /**
- * Whether to point at pocketmoneypal.com to buy or renew. Not when the Android app runs the
- * server (ADR 0029, Play's rules), and not until health has said which it is.
+ * Whether to point at pocketmoneypal.com to buy or renew. Not in a Play app: not when the
+ * Android app runs the server, and not in the parents' app (ADR 0029, ADR 0039). Not until
+ * health has said which it is, either.
  */
-function useMayLinkToPurchase(): boolean {
+export function useMayLinkToPurchase(): boolean {
   const health = useQuery({ queryKey: ['health'], queryFn: api.health, staleTime: Infinity });
-  return health.data ? mayLinkToPurchase(health.data.platform) : false;
+  return health.data ? mayLinkToPurchase(health.data.platform, isNativeShell()) : false;
 }
 
-/** What went wrong connecting, in the spec's words. */
-function connectProblem(err: unknown, mayLink: boolean): string {
+/** What went wrong connecting, in the spec's words. Setup's licence stage uses it too. */
+export function connectProblem(err: unknown, mayLink: boolean): string {
   if (err instanceof ApiError) {
     switch (err.code) {
       case 'unknown-licence':

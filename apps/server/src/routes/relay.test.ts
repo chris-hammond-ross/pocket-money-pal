@@ -343,3 +343,110 @@ describe('DELETE /api/relay', () => {
     expect(relayEvents('relay.disconnected')).toHaveLength(0);
   });
 });
+
+describe('setup’s licence stage (spec 010)', () => {
+  /** A fresh PC: no grown-ups yet, so setup is needed. */
+  async function freshPc(options: { relayUrl?: string | null; secureUrl?: string } = {}) {
+    closeDb();
+    ({ db, close: closeDb } = testDb());
+    app = await buildApp({
+      db,
+      webDist: null,
+      relayUrl: options.relayUrl === undefined ? relay.url : options.relayUrl,
+      secureUrl: options.secureUrl ?? null,
+      relayTiming: FAST,
+    });
+    await app.ready();
+    const kiosk = await app.inject({ url: '/api/setup/kiosk', remoteAddress: '127.0.0.1' });
+    return kiosk.json<{ token: string }>().token;
+  }
+
+  /** The phone that scanned the kiosk's code: on the LAN, unpaired, with the setup token. */
+  const phone = (token: string | null, options: InjectOptions) =>
+    app.inject({
+      remoteAddress: PHONE_IP,
+      ...options,
+      headers: { ...(token && { 'x-setup-token': token }), ...options.headers },
+    });
+
+  const status = async () =>
+    (await app.inject({ url: '/api/setup/status', remoteAddress: PHONE_IP })).json<{
+      licenceStep: boolean;
+    }>();
+
+  it('is offered on a PC that can reach a relay', async () => {
+    await freshPc();
+    expect(await status()).toMatchObject({ licenceStep: true });
+  });
+
+  it('isn’t offered without a relay, or on a self-hosted PC', async () => {
+    await freshPc({ relayUrl: null });
+    expect(await status()).toMatchObject({ licenceStep: false });
+    await app.close();
+    await freshPc({ secureUrl: 'https://pc.tail1234.ts.net' });
+    expect(await status()).toMatchObject({ licenceStep: false });
+  });
+
+  it('connects with the setup token, before anyone is paired', async () => {
+    const token = await freshPc();
+    const off = await phone(token, { url: '/api/setup/relay' });
+    expect(off.json<RelayInfo>()).toMatchObject({ state: 'off' });
+
+    const res = await phone(token, {
+      method: 'POST',
+      url: '/api/setup/relay',
+      payload: { licenceKey: relay.licenceKey },
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.json<RelayInfo>()).toMatchObject({ state: 'connected', url: relay.familyUrl });
+    expect(getRelayRecord(db)).toMatchObject({ url: relay.familyUrl });
+    // Nobody to credit yet.
+    expect(relayEvents('relay.connected')).toEqual([expect.objectContaining({ actorId: null })]);
+    const back = await phone(token, { url: '/api/setup/relay' });
+    expect(back.json<RelayInfo>()).toMatchObject({ state: 'connected' });
+  });
+
+  it('asks before taking a licence over, and passes on refusals', async () => {
+    const token = await freshPc();
+    relay.inUse = true;
+    const post = (payload: object) =>
+      phone(token, { method: 'POST', url: '/api/setup/relay', payload });
+    const asked = await post({ licenceKey: relay.licenceKey });
+    expect(asked.statusCode).toBe(409);
+    expect(asked.json()).toEqual({ error: 'licence-in-use' });
+    expect((await post({ licenceKey: relay.licenceKey, takeOver: true })).statusCode).toBe(200);
+
+    const wrong = await post({ licenceKey: 'PMP-WRONG-WRONG-WRONG-WRONG' });
+    expect(wrong.statusCode).toBe(400);
+    expect(wrong.json()).toEqual({ error: 'unknown-licence' });
+  });
+
+  it('needs the setup token, a key, and setup still to do', async () => {
+    const token = await freshPc();
+    const payload = { licenceKey: relay.licenceKey };
+    expect((await phone(null, { url: '/api/setup/relay' })).statusCode).toBe(403);
+    expect(
+      (await phone(null, { method: 'POST', url: '/api/setup/relay', payload })).statusCode,
+    ).toBe(403);
+    expect(
+      (await phone(token, { method: 'POST', url: '/api/setup/relay', payload: {} })).statusCode,
+    ).toBe(400);
+    expect(relay.registered).toHaveLength(0);
+
+    insertParent(db, { name: 'Mum' }); // setup done
+    const done = await phone(token, { method: 'POST', url: '/api/setup/relay', payload });
+    expect(done.statusCode).toBe(409);
+    expect(relay.registered).toHaveLength(0);
+  });
+
+  it('works from the family PC itself, with no token', async () => {
+    await freshPc();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/setup/relay',
+      remoteAddress: '127.0.0.1',
+      payload: { licenceKey: relay.licenceKey },
+    });
+    expect(res.statusCode).toBe(200);
+  });
+});

@@ -5,10 +5,11 @@
  * (ADR 0020).
  */
 import {
-  SETUP_STAGES,
   gameMastersProblem,
   nextPlayerLook,
   removePlayerFromDraft,
+  setupStageIn,
+  setupStagesOf,
   toggleQuestForPlayer,
   zonedDateOf,
   DEFAULT_CHILD_AGE,
@@ -18,6 +19,7 @@ import {
   type SetupChild,
   type SetupChore,
   type SetupDraft,
+  type SetupStage,
   type SetupStatus,
 } from '@pmp/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -34,6 +36,7 @@ import { browserTimeZone, newKey } from '../../lib/format';
 import { SETUP_ONLY_QUERIES } from '../../lib/live-events';
 import { captureSetupToken, forgetSetupToken } from '../../lib/setup-token';
 import { sound } from '../../lib/sounds';
+import { hasLicence, LicenceStage } from './LicenceStage';
 import classes from './setup.module.css';
 import { BoardStage, MastersStage, PlayersStage, QuestsStage, TitleStage } from './stages';
 import { EMPTY_DRAFT, useSetupDraft } from './use-setup-draft';
@@ -73,6 +76,7 @@ export function SetupPage() {
       library={library.data}
       currency={settings.data?.currency ?? DEFAULT_CURRENCY}
       onPc={status.data.onPc}
+      licenceStep={status.data.licenceStep}
       onFinishing={() => setFinishing(true)}
       onFailed={() => setFinishing(false)}
       onFinished={(paired) =>
@@ -135,6 +139,7 @@ function SetupFlow({
   library,
   currency,
   onPc,
+  licenceStep,
   onFinishing,
   onFailed,
   onFinished,
@@ -143,6 +148,8 @@ function SetupFlow({
   library: ChoreLibraryItem[];
   currency: string;
   onPc: boolean;
+  /** Ask for a licence key between the grown-ups and the players (spec 010). */
+  licenceStep: boolean;
   onFinishing: () => void;
   onFailed: () => void;
   /** `paired`: this phone is paired now, so it carries on at /parent. */
@@ -157,14 +164,23 @@ function SetupFlow({
   const [now] = useState(() => Date.now());
   const timeZone = browserTimeZone();
 
-  const stageIndex = SETUP_STAGES.indexOf(draft.stage);
-  const goTo = (index: number) => {
-    const stage = SETUP_STAGES[index]!;
-    setDraft((d) => ({ ...d, stage }));
-    if (stage === 'masters' && index > stageIndex) sound.fanfare();
+  const stages = setupStagesOf(licenceStep);
+  const stage = setupStageIn(stages, draft.stage);
+  const stageIndex = stages.indexOf(stage);
+  const goTo = (to: SetupStage) => {
+    const index = stages.indexOf(to);
+    setDraft((d) => ({ ...d, stage: to }));
+    if (to === 'masters' && index > stageIndex) sound.fanfare();
     else if (index > stageIndex) sound.pop();
     else sound.tap();
   };
+  const next = () => goTo(stages[stageIndex + 1]!);
+  const setupRelay = useQuery({
+    queryKey: ['setup-relay'],
+    queryFn: api.setupRelay,
+    enabled: licenceStep,
+    retry: false,
+  });
 
   const mastersProblem = gameMastersProblem(draft.parentNames.map((name) => ({ name })));
 
@@ -209,7 +225,7 @@ function SetupFlow({
   const startGame = () => {
     if (mastersProblem) {
       setNotice('Give each grown-up a different name first.');
-      goTo(SETUP_STAGES.indexOf('masters'));
+      goTo('masters');
       return;
     }
     finish.mutate();
@@ -224,12 +240,12 @@ function SetupFlow({
   let body;
   let footer;
 
-  switch (draft.stage) {
+  switch (stage) {
     case 'title':
       body = <TitleStage />;
       footer = (
         <>
-          <ArcadeButton onClick={() => goTo(1)}>▶ START</ArcadeButton>
+          <ArcadeButton onClick={next}>▶ START</ArcadeButton>
           <RestoreBackup
             setup
             onPc={onPc}
@@ -277,12 +293,20 @@ function SetupFlow({
           disabled={mastersProblem !== null}
           onClick={() => {
             setNotice(null);
-            goTo(2);
+            next();
           }}
         >
           NEXT ▶
         </ArcadeButton>
       );
+      break;
+
+    case 'licence':
+      heading = 'LICENCE KEY';
+      lead = 'Enter your licence key to use Pocket Money Pal at home and away.';
+      body = <LicenceStage onNext={next} />;
+      // A good key moves on by itself. Coming back to a licence that's in, Next does.
+      footer = hasLicence(setupRelay.data) && <ArcadeButton onClick={next}>NEXT ▶</ArcadeButton>;
       break;
 
     case 'players':
@@ -297,7 +321,7 @@ function SetupFlow({
         />
       );
       footer = (
-        <ArcadeButton disabled={children.length === 0} onClick={() => goTo(3)}>
+        <ArcadeButton disabled={children.length === 0} onClick={next}>
           {children.length
             ? `NEXT ▶ ${children.length} PLAYER${children.length > 1 ? 'S' : ''}`
             : 'ADD A PLAYER FIRST'}
@@ -330,7 +354,7 @@ function SetupFlow({
         />
       );
       footer = (
-        <ArcadeButton disabled={draft.chores.length === 0} onClick={() => goTo(4)}>
+        <ArcadeButton disabled={draft.chores.length === 0} onClick={next}>
           {draft.chores.length ? `NEXT ▶ ${draft.chores.length} QUESTS` : 'HAND OUT A QUEST FIRST'}
         </ArcadeButton>
       );
@@ -373,24 +397,26 @@ function SetupFlow({
 
   return (
     <div className={classes.shell}>
-      {draft.stage !== 'title' && (
+      {stage !== 'title' && (
         <>
           <div className={classes.stageBar}>
-            <button type="button" aria-label="Back" onClick={() => goTo(stageIndex - 1)}>
+            <button type="button" aria-label="Back" onClick={() => goTo(stages[stageIndex - 1]!)}>
               ‹
             </button>
             <div className={classes.pips}>
-              {[1, 2, 3, 4].map((n) => (
-                <i key={n} data-on={n <= stageIndex || undefined} />
+              {stages.slice(1).map((s, i) => (
+                <i key={s} data-on={i < stageIndex || undefined} />
               ))}
             </div>
-            <span className="pixel">{stageIndex}/4</span>
+            <span className="pixel">
+              {stageIndex}/{stages.length - 1}
+            </span>
           </div>
           <h2 className={classes.heading}>{heading}</h2>
           <p className={classes.lead}>{lead}</p>
         </>
       )}
-      <div key={draft.stage} className={classes.body}>
+      <div key={stage} className={classes.body}>
         {body}
       </div>
       <div className={classes.foot}>

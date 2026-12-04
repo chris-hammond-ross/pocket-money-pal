@@ -40,12 +40,13 @@ The first time it runs, the kids' screen shows a title screen with a QR code.
 
 ![The title screen with the setup QR code](screenshots/kiosk-title.png)
 
-Scan the code with your phone's camera (the phone must be on the home Wi-Fi), or click **or set it up on this PC** to do it on the PC. Setup has four short steps:
+Scan the code with your phone's camera (the phone must be on the home Wi-Fi), or click **or set it up on this PC** to do it on the PC. Setup has five short steps:
 
 1. **Game masters:** the grown-ups' names.
-2. **Players:** each child's name, age, avatar and colour.
-3. **Hand out quests:** pick a child, then tap the chores they should do. The suggestions come with sensible times and points; you can fine-tune them later.
-4. **Today's board:** a preview of today, and the **loot rate**: what one point is worth in money (5¢ to start).
+2. **Licence key:** paste or type the key from your purchase email. Once it's complete, setup checks it and moves on by itself, and remote access is on from the start ([remote access](#5-remote-access-and-the-phone-app)). No key yet? **Don't have a licence?** goes to [pocketmoneypal.com](https://pocketmoneypal.com/#pricing) (not shown in the Android apps). Running it yourself, see [Setting up without a licence](#setting-up-without-a-licence).
+3. **Players:** each child's name, age, avatar and colour.
+4. **Hand out quests:** pick a child, then tap the chores they should do. The suggestions come with sensible times and points; you can fine-tune them later.
+5. **Today's board:** a preview of today, and the **loot rate**: what one point is worth in money (5¢ to start).
 
 ![Handing out quests during setup](screenshots/setup-quests.png)
 
@@ -101,6 +102,8 @@ Rather not pay, or like doing it yourself? Everything apart from remote access i
 Keep the email: you'll need the key again if you move to a new PC.
 
 ### Turn it on
+
+If you entered your key during setup, it's on already: skip to [Move each phone to the app](#move-each-phone-to-the-app). Otherwise:
 
 1. On a paired phone, on the home Wi-Fi, open the **Setup** tab and find **🌍 Remote access**.
 2. Paste or type the key (spaces, dashes and capitals don't matter) and tap **Connect**.
@@ -197,6 +200,12 @@ Moving the other way works the same, but download the backup before uninstalling
 ## Advanced: run it all yourself
 
 Remote access is the easy way to get the phone app. Everything else in Pocket Money Pal is free, and if you're comfortable with networking you can do without remote access entirely. There are three ways.
+
+### Setting up without a licence
+
+Setup asks for a licence key after the grown-ups' names. To set up without one, type **`SELF-HOSTED`** into the licence key field (capitals, spaces and the dash don't matter) and tap **Continue self-hosted**. Nothing else changes, and you can still enter a key later under Setup → Remote access.
+
+The step doesn't appear at all when the PC already has its own HTTPS address: `PMP_SECURE_URL` is set, or the PC has been reached over HTTPS before (through `tailscale serve`, say).
 
 **Requests through any proxy are treated as coming from outside.** Whatever carries a phone's request to the PC (Tailscale, `cloudflared`, a reverse proxy), the PC treats it exactly like remote access: only paired phones get in, every change must come from the app's own page, and pairing and setup are rate-limited. Paired phones notice no difference.
 

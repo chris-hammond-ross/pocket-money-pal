@@ -406,8 +406,11 @@ export const setupRequestSchema = z
 export type SetupRequest = z.infer<typeof setupRequestSchema>;
 export type SetupRequestInput = z.input<typeof setupRequestSchema>;
 
-/** Setup stages after the title screen (spec 003). */
-export const SETUP_STAGES = ['title', 'masters', 'players', 'quests', 'board'] as const;
+/**
+ * Setup stages after the title screen (spec 003). `licence` (spec 010) is skipped where the
+ * PC can't use a licence: see `setupStagesOf`.
+ */
+export const SETUP_STAGES = ['title', 'masters', 'licence', 'players', 'quests', 'board'] as const;
 export type SetupStage = (typeof SETUP_STAGES)[number];
 
 /**
@@ -431,6 +434,12 @@ export const setupStatusSchema = z.object({
   needed: z.boolean(),
   /** The request came from the family PC itself, which needs no setup token (ADR 0005). */
   onPc: z.boolean(),
+  /**
+   * Setup asks for a licence key (spec 010): false when the PC can't connect to a relay, or
+   * is already self-hosted (`PMP_SECURE_URL`, or a learned HTTPS address). Older servers
+   * don't send it, and had no such stage.
+   */
+  licenceStep: z.boolean().default(false),
 });
 export type SetupStatus = z.infer<typeof setupStatusSchema>;
 

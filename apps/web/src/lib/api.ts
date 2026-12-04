@@ -169,6 +169,16 @@ export const api = {
     request('/api/setup/draft', json('PUT', draft, setupTokenHeaders())),
   finishSetup: async (body: SetupRequestInput) =>
     setupResultSchema.parse(await request('/api/setup', json('POST', body, setupTokenHeaders()))),
+  /** Setup's licence stage (spec 010): the relay's state, and connecting with a key. */
+  setupRelay: async () =>
+    relayInfoSchema.parse(await request('/api/setup/relay', { headers: setupTokenHeaders() })),
+  connectSetupRelay: async (licenceKey: string, takeOver = false) =>
+    relayInfoSchema.parse(
+      await request(
+        '/api/setup/relay',
+        json('POST', { licenceKey, ...(takeOver && { takeOver }) }, setupTokenHeaders()),
+      ),
+    ),
   choreLibrary: async (): Promise<ChoreLibraryItem[]> =>
     choreLibrarySchema.parse(await request('/api/chore-library')),
 

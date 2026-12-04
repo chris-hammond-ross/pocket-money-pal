@@ -27,6 +27,14 @@ export class SecureUrl {
     return this.relay() ?? this.fixed ?? this.learned;
   }
 
+  /**
+   * The family has its own HTTPS address (`PMP_SECURE_URL`, or one learned): they're
+   * self-hosted, so setup doesn't ask for a licence (spec 010).
+   */
+  selfHosted(): boolean {
+    return (this.fixed ?? this.learned) !== null;
+  }
+
   /** Call on each request: remembers its origin if it came over HTTPS from someone trusted. */
   learn(req: FastifyRequest): void {
     if (this.fixed || req.protocol !== 'https') return;

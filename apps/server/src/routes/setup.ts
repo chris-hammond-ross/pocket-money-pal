@@ -1,6 +1,7 @@
 import {
   CHORE_LIBRARY,
   deviceClientOf,
+  relayConnectRequestSchema,
   setupDraftSchema,
   setupRequestSchema,
   type SetupKioskInfo,
@@ -22,6 +23,7 @@ import {
   isSetupToken,
   saveDraft,
 } from '../repo/setup';
+import { connectRelay } from './relay';
 
 /** Header a phone sends the setup token in (it arrives in the kiosk QR code's URL). */
 export const SETUP_TOKEN_HEADER = 'x-setup-token';
@@ -41,11 +43,13 @@ export interface SetupRouteOptions {
   db: Db;
   now: () => number;
   publicUrl: string | null;
+  /** Whether setup asks for a licence key (spec 010): the PC can connect, and isn't self-hosted. */
+  licenceStep: () => boolean;
 }
 
 export async function setupRoutes(
   app: FastifyInstance,
-  { db, now, publicUrl }: SetupRouteOptions,
+  { db, now, publicUrl, licenceStep }: SetupRouteOptions,
 ): Promise<void> {
   /**
    * Refuses the request (and returns false) unless setup is still needed and the caller
@@ -64,6 +68,7 @@ export async function setupRoutes(
   app.get('/api/setup/status', async (req): Promise<SetupStatus> => ({
     needed: isSetupNeeded(db),
     onPc: requestOrigin(req) === 'pc',
+    licenceStep: licenceStep(),
   }));
 
   // The kiosk's title screen: only the PC may see the token it puts in the QR code.
@@ -90,6 +95,25 @@ export async function setupRoutes(
     if (!allowSetup(req, reply)) return reply;
     saveDraft(db, parsed.data, now());
     return reply.code(204).send();
+  });
+
+  /**
+   * Setup's licence stage (spec 010): the relay's state, and connecting with a key before
+   * anyone is paired. The setup token stands in for a paired phone, as for the rest of setup;
+   * Setup → Remote access (`/api/relay`) takes over once setup is done.
+   */
+  app.get('/api/setup/relay', remoteLimit('setup'), async (req, reply) => {
+    if (!allowSetup(req, reply)) return reply;
+    return app.relay.info();
+  });
+
+  app.post('/api/setup/relay', remoteLimit('setup'), async (req, reply) => {
+    const body = relayConnectRequestSchema.safeParse(req.body);
+    if (!body.success) return reply.code(400).send({ error: body.error.issues });
+    if (!allowSetup(req, reply)) return reply;
+    const result = await connectRelay(app, { db, now, ...body.data, actorId: null });
+    if (!result.ok) return reply.code(result.status).send({ error: result.error });
+    return result.info;
   });
 
   app.post('/api/setup', remoteLimit('setup'), async (req, reply) => {

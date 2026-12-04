@@ -101,10 +101,12 @@ describe('setup API', () => {
       expect((await pc({ method: 'GET', url: '/api/setup/status' })).json()).toEqual({
         needed: true,
         onPc: true,
+        licenceStep: false, // no relay in tests (relay.test.ts covers it)
       });
       expect((await phone({ method: 'GET', url: '/api/setup/status' })).json()).toEqual({
         needed: true,
         onPc: false,
+        licenceStep: false,
       });
     });
 

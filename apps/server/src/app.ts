@@ -175,7 +175,12 @@ export async function buildApp({
 
   app.get('/api/settings', async () => getSettings(db));
 
-  await app.register(setupRoutes, { db, now, publicUrl });
+  await app.register(setupRoutes, {
+    db,
+    now,
+    publicUrl,
+    licenceStep: () => relayUrl !== null && !secure.selfHosted(),
+  });
   await app.register(deviceRoutes, { db, now, publicUrl });
   await app.register(kioskRoutes, { db, now, devClock });
   await app.register(instanceRoutes, { db, now });

@@ -168,6 +168,7 @@ const BOOTSTRAP = [
   'GET /api/setup/draft',
   'PUT /api/setup/draft',
   'POST /api/setup',
+  'GET /api/setup/relay',
   'GET /api/chore-library',
   'POST /api/devices/pair/check',
   'POST /api/devices/pair',
@@ -468,7 +469,7 @@ describe('remote setup', () => {
 
   it('is never the PC, so it needs the setup token', async () => {
     const status = await viaTunnel({ url: '/api/setup/status' });
-    expect(status.json()).toEqual({ needed: true, onPc: false });
+    expect(status.json()).toEqual({ needed: true, onPc: false, licenceStep: false });
     const refused = await viaTailscale({ method: 'PUT', url: '/api/setup/draft', payload: draft });
     expect(refused.json()).toEqual({ error: 'setup-token' });
     const tunnelled = await viaTunnel({ method: 'PUT', url: '/api/setup/draft', payload: draft });

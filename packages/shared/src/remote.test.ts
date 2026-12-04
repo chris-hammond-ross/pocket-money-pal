@@ -4,8 +4,10 @@ import {
   formatLicenceKey,
   licenceKeyCaret,
   licenceHintOf,
+  isCompleteLicenceKey,
   mayLinkToPurchase,
   normaliseLicenceKey,
+  selfHostedCodeWordOf,
   relayConnectRequestSchema,
   relayInfoSchema,
 } from './remote';
@@ -144,5 +146,50 @@ describe('mayLinkToPurchase', () => {
   it('links to the website from a PC, never from the Android app (ADR 0029)', () => {
     expect(mayLinkToPurchase('pc')).toBe(true);
     expect(mayLinkToPurchase('android')).toBe(false);
+  });
+
+  it('never links from the parents’ app either (ADR 0039)', () => {
+    expect(mayLinkToPurchase('pc', true)).toBe(false);
+    expect(mayLinkToPurchase('android', true)).toBe(false);
+    expect(mayLinkToPurchase('pc', false)).toBe(true);
+  });
+});
+
+describe('selfHostedCodeWordOf', () => {
+  it('knows the whole word, however it’s typed', () => {
+    for (const typed of ['SELF-HOSTED', 'self-hosted', 'Self Hosted', ' selfhosted ']) {
+      expect(selfHostedCodeWordOf(typed)).toBe('complete');
+    }
+  });
+
+  it('says partial while it could still become the word', () => {
+    for (const typed of ['s', 'SE', 'self-', 'SELF-HOSTE']) {
+      expect(selfHostedCodeWordOf(typed)).toBe('partial');
+    }
+  });
+
+  it('is null for keys, other words, and nothing at all', () => {
+    for (const typed of ['', ' - ', 'PMP-K7QM4', 'SX', 'SELF-HOSTEDX', 'K7QM4PXD2RABCDEFGHJK']) {
+      expect(selfHostedCodeWordOf(typed)).toBeNull();
+    }
+  });
+});
+
+describe('isCompleteLicenceKey', () => {
+  it('is true for all 20 characters, prefixed or not, however they’re typed', () => {
+    expect(isCompleteLicenceKey('PMP-K7QM4-PXD2R-ABCDE-FGHJK')).toBe(true);
+    expect(isCompleteLicenceKey('k7qm4 pxd2r abcde fghjk')).toBe(true);
+    expect(isCompleteLicenceKey('pmpfake2fake3fake4fake5')).toBe(true);
+  });
+
+  it('isn’t fooled by the prefix: PMP and 17 characters is short', () => {
+    expect(isCompleteLicenceKey('PMP-FAKE2-FAKE3-FAKE4-FA')).toBe(false);
+    expect(isCompleteLicenceKey('PMPFAKE2FAKE3FAKE4FA')).toBe(false);
+  });
+
+  it('is false for nothing, the prefix alone, or a short key', () => {
+    for (const typed of ['', 'P', 'PMP', 'PMP-K7QM4', 'K7QM4PXD2RABCDEFGHJ']) {
+      expect(isCompleteLicenceKey(typed)).toBe(false);
+    }
   });
 });

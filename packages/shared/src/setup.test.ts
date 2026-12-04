@@ -10,6 +10,8 @@ import {
   gameMastersProblem,
   nextPlayerLook,
   removePlayerFromDraft,
+  setupStageIn,
+  setupStagesOf,
   toggleQuestForPlayer,
 } from './setup';
 
@@ -144,5 +146,33 @@ describe('setup drafts and requests', () => {
   it('an empty draft is valid', () => {
     const draft = { stage: 'title', parentNames: [], children: [], chores: [], centsPerPoint: 5 };
     expect(setupDraftSchema.safeParse(draft).success).toBe(true);
+  });
+});
+
+describe('setupStagesOf', () => {
+  it('has the licence stage between the grown-ups and the players when offered', () => {
+    expect(setupStagesOf(true)).toEqual([
+      'title',
+      'masters',
+      'licence',
+      'players',
+      'quests',
+      'board',
+    ]);
+  });
+
+  it('leaves it out when it isn’t', () => {
+    expect(setupStagesOf(false)).toEqual(['title', 'masters', 'players', 'quests', 'board']);
+  });
+});
+
+describe('setupStageIn', () => {
+  it('keeps a stage that’s there', () => {
+    expect(setupStageIn(setupStagesOf(true), 'licence')).toBe('licence');
+    expect(setupStageIn(setupStagesOf(false), 'quests')).toBe('quests');
+  });
+
+  it('moves a licence stage that isn’t offered on to the players', () => {
+    expect(setupStageIn(setupStagesOf(false), 'licence')).toBe('players');
   });
 });

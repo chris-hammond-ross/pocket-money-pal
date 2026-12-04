@@ -14,7 +14,7 @@ import {
 } from 'react';
 
 /** Queries that only make sense while setup is needed (they answer 409 afterwards). */
-export const SETUP_ONLY_QUERIES = ['setup-kiosk', 'setup-draft'];
+export const SETUP_ONLY_QUERIES = ['setup-kiosk', 'setup-draft', 'setup-relay'];
 
 /** Queries showing the family's chores, points and money: refetched on every data event. */
 const FAMILY_QUERIES = [

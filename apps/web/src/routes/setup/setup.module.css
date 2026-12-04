@@ -433,3 +433,118 @@
     color: var(--pmp-dim);
   }
 }
+
+/* Licence stage (spec 010) */
+
+.licenceInput {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 6px;
+  padding: 0 6px;
+  text-align: center;
+  font-family: var(--pmp-font-pixel);
+  font-size: clamp(10px, 3.1vw, 14px);
+  text-transform: uppercase;
+  background: var(--pmp-bg);
+  border: 2px solid var(--pmp-line);
+  border-radius: 12px;
+  color: var(--pmp-gold);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:focus {
+    border-color: var(--pmp-gold);
+  }
+
+  &[data-state='bad'] {
+    border-color: var(--pmp-late);
+    animation: licence-shake 0.4s;
+  }
+
+  &[data-state='ok'] {
+    border-color: var(--pmp-bonus);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--pmp-bonus) 25%, transparent);
+  }
+}
+
+@keyframes licence-shake {
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.licenceChecking {
+  color: var(--pmp-dim);
+  text-align: center;
+  margin: 14px 0;
+}
+
+.licenceAdded {
+  color: var(--pmp-bonus);
+  font-weight: 600;
+  text-align: center;
+  margin: 14px 0;
+  animation: pmp-rise 0.3s;
+}
+
+.licenceRetry {
+  display: block;
+  margin: 0 auto;
+}
+
+.licenceLink {
+  display: block;
+  width: fit-content;
+  margin: 16px auto 0;
+  padding: 8px;
+  color: var(--pmp-dim);
+  font-weight: 600;
+}
+
+.selfHosted {
+  margin-top: 16px;
+  background: var(--pmp-panel);
+  border: 2px solid var(--pmp-line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  animation: pmp-rise 0.3s;
+
+  & b {
+    font-size: 18px;
+  }
+
+  & p {
+    margin: 0;
+    color: var(--pmp-dim);
+    line-height: 1.45;
+  }
+}
+
+.sheetTitle {
+  flex: 1;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.sheetNote {
+  color: var(--pmp-dim);
+  line-height: 1.45;
+}
+
+.sheetActions {
+  display: grid;
+  gap: 8px;
+}

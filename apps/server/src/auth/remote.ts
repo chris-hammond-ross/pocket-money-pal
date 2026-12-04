@@ -25,6 +25,9 @@ const BOOTSTRAP = new Set([
   'GET /api/setup/draft',
   'PUT /api/setup/draft',
   'POST /api/setup',
+  // The licence stage's state (spec 010). Not its POST: a setup arriving through the relay
+  // already has remote access, and re-registering would cut the tunnel it's answering on.
+  'GET /api/setup/relay',
   'GET /api/chore-library',
   'POST /api/devices/pair/check',
   'POST /api/devices/pair',
