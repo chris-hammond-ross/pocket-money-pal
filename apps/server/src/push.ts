@@ -3,17 +3,16 @@
  *
  * Browsers subscribe over HTTPS only. The parents' app subscribes on any address, with the
  * push gateway as its endpoint (ADR 0033, ADR 0037); to the server it's one more Web Push
- * subscription. With no subscriptions nothing here does anything. The first claim pushes at once and opens a 2-minute window; claims
- * in the window go out together when it ends, under the same tag so the notification is
- * replaced rather than buzzing again. At send time, claims already handled are dropped,
- * and nothing is sent in quiet hours.
+ * subscription. With no subscriptions nothing here does anything. Every claim pushes at once,
+ * under the same tag, so the phone shows one notification with the latest count rather than
+ * a pile of them. At send time, claims already handled are dropped, and nothing is sent in
+ * quiet hours.
  */
 import {
   CLAIM_PUSH_TAG,
   CLAIM_PUSH_URL,
   claimPushText,
   isQuietTime,
-  PUSH_BATCH_MS,
   pushSubscriptionSchema,
   zonedTimeOf,
   type PushSubscriptionInput,
@@ -123,14 +122,10 @@ export interface NotifierOptions {
   now: () => number;
   send: PushSender;
   onError?: (err: unknown) => void;
-  batchMs?: number;
 }
 
-/** Batches claims into notifications. One per server; fed by the claim route. */
+/** Turns claims into notifications. One per server; fed by the claim route. */
 export class ClaimNotifier {
-  private timer: ReturnType<typeof setTimeout> | null = null;
-  /** Claims made since the window's notification went out. */
-  private held: number[] = [];
   /** The sends in flight, so tests (and shutdown) can wait for them. */
   private inFlight = new Set<Promise<void>>();
 
@@ -138,23 +133,7 @@ export class ClaimNotifier {
 
   /** A child claimed these (several at once: a team surprise, spec 006). */
   claimed(...instanceIds: number[]): void {
-    if (this.timer) {
-      this.held.push(...instanceIds);
-      return;
-    }
     this.track(this.push(instanceIds));
-    this.openWindow();
-  }
-
-  private openWindow(): void {
-    this.timer = setTimeout(() => {
-      this.timer = null;
-      if (this.held.length === 0) return;
-      const batch = this.held;
-      this.held = [];
-      this.track(this.push(batch));
-      this.openWindow();
-    }, this.opts.batchMs ?? PUSH_BATCH_MS);
   }
 
   /**
@@ -199,12 +178,6 @@ export class ClaimNotifier {
     while (this.inFlight.size > 0) await Promise.all(this.inFlight);
   }
 
-  stop(): void {
-    if (this.timer) clearTimeout(this.timer);
-    this.timer = null;
-    this.held = [];
-  }
-
   private track(p: Promise<void>): void {
     const tracked = p
       .catch((err) => this.opts.onError?.(err))
@@ -214,7 +187,7 @@ export class ClaimNotifier {
     this.inFlight.add(tracked);
   }
 
-  /** Sends one notification for the claims in `ids` that are still waiting. */
+  /** Sends one notification for the claims in `ids` that are still waiting (a team surprise's together). */
   private async push(ids: number[]): Promise<void> {
     const { db, now } = this.opts;
     const settings = getSettings(db);

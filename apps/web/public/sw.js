@@ -124,6 +124,8 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(message.title, {
       body: message.body,
       tag: message.tag,
+      // A later claim replaces the notification and buzzes again (ADR 0009).
+      renotify: true,
       icon: '/parent/icon-192.png',
       badge: '/parent/badge-96.png',
       data: { url: message.url },

@@ -1,9 +1,4 @@
-import {
-  deviceListSchema,
-  PUSH_BATCH_MS,
-  zonedTimeToInstant,
-  type PushSubscriptionInput,
-} from '@pmp/shared';
+import { deviceListSchema, zonedTimeToInstant, type PushSubscriptionInput } from '@pmp/shared';
 import { eq } from 'drizzle-orm';
 import type { FastifyInstance, InjectOptions } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -227,7 +222,7 @@ describe('push subscriptions', () => {
 });
 
 describe('claim notifications', () => {
-  it('pushes the first claim at once to every subscribed phone', async () => {
+  it('pushes a claim at once to every subscribed phone', async () => {
     await start();
     const f = seed();
     await subscribe(f.mum, 'mum');
@@ -246,64 +241,39 @@ describe('claim notifications', () => {
     });
   });
 
-  it('batches claims within 2 minutes into one replacing notification', async () => {
+  it('pushes every claim at once, replacing the notification with the new count', async () => {
     await start();
     const f = seed();
     await subscribe(f.mum, 'mum');
-    vi.useFakeTimers({ toFake: ['setTimeout'] });
     await claim(f.billyBed, f.billy.id);
     await app.notifier.settle();
     await claim(f.aliceBed, f.alice.id);
+    await app.notifier.settle();
     await claim(f.aliceDishes, f.alice.id);
     await app.notifier.settle();
-    expect(pushed).toHaveLength(1);
-
-    await vi.advanceTimersByTimeAsync(PUSH_BATCH_MS);
-    await app.notifier.settle();
-    expect(pushed.map((p) => p.message.title)).toEqual([
-      'Billy claimed ‘Make your bed’',
-      'Alice claimed 2 quests',
+    expect(pushed.map((p) => [p.message.title, p.message.body, p.message.tag])).toEqual([
+      ['Billy claimed ‘Make your bed’', '1 to check · tap to approve', 'claims'],
+      ['Alice claimed ‘Make your bed’', '2 to check · tap to approve', 'claims'],
+      ['Alice claimed ‘Dishes’', '3 to check · tap to approve', 'claims'],
     ]);
-    expect(pushed[1]!.message).toMatchObject({
-      body: '3 to check · tap to approve',
-      tag: 'claims',
-    });
-
-    // A quiet window closes without sending; the next claim pushes at once again.
-    await vi.advanceTimersByTimeAsync(PUSH_BATCH_MS);
-    await claim(f.billyDishes, f.billy.id);
-    await app.notifier.settle();
-    expect(pushed).toHaveLength(3);
   });
 
-  it('drops claims already handled on a phone, and sends nothing if none are left', async () => {
+  it('counts only claims still waiting', async () => {
     await start();
     const f = seed();
     await subscribe(f.mum, 'mum');
-    vi.useFakeTimers({ toFake: ['setTimeout'] });
     await claim(f.billyBed, f.billy.id);
-    await claim(f.aliceBed, f.alice.id);
+    await app.notifier.settle();
     await phone(f.dad, {
       method: 'POST',
       url: '/api/instances/approve',
-      payload: { items: [{ id: f.aliceBed }] },
+      payload: { items: [{ id: f.billyBed }] },
     });
-    await vi.advanceTimersByTimeAsync(PUSH_BATCH_MS);
+    await claim(f.aliceBed, f.alice.id);
     await app.notifier.settle();
-    expect(pushed).toHaveLength(1);
-
-    await claim(f.aliceDishes, f.alice.id); // a new window: pushed at once
-    await claim(f.billyDishes, f.billy.id);
-    await phone(f.dad, {
-      method: 'POST',
-      url: `/api/instances/${f.billyDishes}/send-back`,
-      payload: { reason: 'not_finished' },
-    });
-    await vi.advanceTimersByTimeAsync(PUSH_BATCH_MS);
-    await app.notifier.settle();
-    expect(pushed.map((p) => p.message.title)).toEqual([
-      'Billy claimed ‘Make your bed’',
-      'Alice claimed ‘Dishes’',
+    expect(pushed.map((p) => [p.message.title, p.message.body])).toEqual([
+      ['Billy claimed ‘Make your bed’', '1 to check · tap to approve'],
+      ['Alice claimed ‘Make your bed’', '1 to check · tap to approve'],
     ]);
   });
 
@@ -312,9 +282,7 @@ describe('claim notifications', () => {
     const f = seed();
     await subscribe(f.mum, 'mum');
     now = at('20:30'); // the default quiet hours are 20:00–07:00
-    vi.useFakeTimers({ toFake: ['setTimeout'] });
     await claim(f.billyBed, f.billy.id);
-    await vi.advanceTimersByTimeAsync(PUSH_BATCH_MS);
     await app.notifier.settle();
     expect(pushed).toEqual([]);
 

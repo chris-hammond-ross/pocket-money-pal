@@ -1,13 +1,10 @@
 /**
  * Push notifications for claimed chores (spec 003 "Notifications", ADR 0009): quiet hours
- * and the notification text. Pure functions; the server does the batching and sending.
+ * and the notification text. Pure functions; the server does the sending.
  */
 import { parseTimeOfDay } from './time';
 
-/** Claims within this long of the first one go out as one notification (spec 003). */
-export const PUSH_BATCH_MS = 2 * 60_000;
-
-/** The notification tag: a later batch replaces the earlier notification, not adds one. */
+/** The notification tag: a later claim's notification replaces the earlier one, not adds one. */
 export const CLAIM_PUSH_TAG = 'claims';
 
 /** Where tapping a claim notification leads: the phone, with the tray open. */
@@ -40,8 +37,8 @@ export interface PushClaim {
 }
 
 /**
- * The text of a claim notification. `claims` are the batch's claims still waiting, oldest
- * first; `waiting` is everything in the tray. One claim names the quest; several name the
+ * The text of a claim notification. `claims` are the ones just made that are still waiting
+ * (several for a team surprise), oldest first; `waiting` is everything in the tray. One claim names the quest; several name the
  * children ("Alice and Billy claimed 3 quests").
  */
 export function claimPushText(

@@ -12,8 +12,8 @@ import java.util.regex.Pattern;
 /**
  * Showing the server's notifications (ADR 0037). One channel, for claims and family alerts, at
  * high importance; quiet hours are the server's business (ADR 0009). A message's {@code tag}
- * is the notification's tag, so a batch replaces the earlier notification, and it alerts only
- * once while it's still showing (as a browser's {@code renotify: false}).
+ * is the notification's tag, so a later claim replaces the earlier notification with the new
+ * count, and alerts again (as a browser's {@code renotify: true}): each claim buzzes at once.
  */
 final class Notifications {
     static final String CHANNEL = "claims";
@@ -53,7 +53,6 @@ final class Notifications {
                 .setStyle(new Notification.BigTextStyle().bigText(body))
                 .setContentIntent(tap)
                 .setAutoCancel(true)
-                .setOnlyAlertOnce(true)
                 .setCategory(Notification.CATEGORY_MESSAGE)
                 .build();
         context.getSystemService(NotificationManager.class).notify(tag, ID, notification);

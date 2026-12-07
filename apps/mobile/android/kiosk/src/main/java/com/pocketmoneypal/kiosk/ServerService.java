@@ -28,7 +28,8 @@ import java.util.List;
  * in its own process (":server"), as Electron forks it on the PC (ADR 0001, ADR 0029). It holds
  * a partial wake lock and a Wi-Fi lock, so phones on the Wi-Fi and the relay tunnel keep working
  * with the screen off. Node can start only once per process, so when Node exits the service
- * stops and its process ends; the activity or the next boot starts it again.
+ * stops and its process ends; the activity or the next boot starts it again. It also listens to
+ * the server's events, so a surprise quest can wake the screen ({@link SurpriseWake}, ADR 0040).
  */
 public final class ServerService extends Service {
     static final String TAG = "PmpShell";
@@ -42,6 +43,8 @@ public final class ServerService extends Service {
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
     private WifiManager.WifiLock wifiLowLatencyLock;
+    private SurpriseWake surpriseWake;
+    private LocalEvents events;
 
     /** Starts the service (and so the server) if it isn't running. Safe to call often. */
     static void start(Context context) {
@@ -64,6 +67,9 @@ public final class ServerService extends Service {
             startForeground(NOTIFICATION_ID, notification);
         }
         acquireLocks();
+        surpriseWake = new SurpriseWake(this);
+        events = new LocalEvents(PORT, surpriseWake);
+        events.start();
     }
 
     @Override
@@ -137,6 +143,8 @@ public final class ServerService extends Service {
 
     @Override
     public void onDestroy() {
+        if (events != null) events.stop();
+        if (surpriseWake != null) surpriseWake.stop();
         if (wakeLock != null) wakeLock.release();
         if (wifiLock != null) wifiLock.release();
         if (wifiLowLatencyLock != null) wifiLowLatencyLock.release();

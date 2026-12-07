@@ -124,7 +124,7 @@ export async function buildApp({
     onError: (err) => app.log.warn({ err }, 'Push failed'),
   });
   app.decorate('notifier', notifier);
-  app.addHook('onClose', async () => notifier.stop());
+  app.addHook('onClose', async () => notifier.settle());
 
   await app.register(fastifyCookie);
   // First of all the hooks: a remote request must be a paired phone (ADR 0021).

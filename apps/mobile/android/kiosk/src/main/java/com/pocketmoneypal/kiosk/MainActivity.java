@@ -16,6 +16,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -37,7 +38,9 @@ import java.net.URL;
  * with the status bar and navigation showing (ADR 0001, ADR 0029, ADR 0038). It holds no business logic. It starts the server, waits for it, and asks
  * once each for notifications and the battery-optimisation exemption. It's an ordinary app on a
  * family tablet, not a locked kiosk (ADR 0032): Back leaves it, the screen sleeps as usual, and
- * the server carries on in its service.
+ * the server carries on in its service. It shows over the lock screen (ADR 0040), so a surprise
+ * quest that wakes the tablet is seen at once and the kids never need its PIN; the rest of the
+ * tablet stays locked, and the kids' screen has no parent actions (ADR 0008).
  */
 public final class MainActivity extends Activity {
     static final String BASE_URL = "http://localhost:" + ServerService.PORT;
@@ -63,6 +66,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        showOverLockScreen();
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         buildViews();
         startServerAndWait();
@@ -85,6 +89,12 @@ public final class MainActivity extends Activity {
         waitId++;
         web.destroy();
         super.onDestroy();
+    }
+
+    @SuppressWarnings("deprecation") // FLAG_SHOW_WHEN_LOCKED: Android 8.0 only
+    private void showOverLockScreen() {
+        if (Build.VERSION.SDK_INT >= 27) setShowWhenLocked(true);
+        else getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
     }
 
     // ---------------------------------------------------------------------------------------
